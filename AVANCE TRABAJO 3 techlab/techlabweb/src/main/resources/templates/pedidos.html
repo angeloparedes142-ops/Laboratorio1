@@ -7,36 +7,113 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <style>
-:root { --coffee:#3b2418; --coffee2:#6f4530; --cream:#f8f4ef; --gold:#c9934a; --text:#29221e; }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--cream); color:var(--text); font-family:Arial, Helvetica, sans-serif; }
-.navbar-brand strong { color:var(--coffee)!important; }
-.hero { background:linear-gradient(135deg,#2b1a12,#6f4530); color:white; padding:42px 20px; }
-.hero h1 { font-weight:800; }
-.hero p { opacity:.85; }
-.page-wrap { max-width:1400px; margin:auto; }
-.toolbar { background:white; border-radius:18px; padding:18px; box-shadow:0 8px 30px rgba(0,0,0,.07); }
-.category-btn { border:1px solid #ddd; background:white; border-radius:999px; padding:9px 18px; font-weight:700; }
-.category-btn.active, .category-btn:hover { background:var(--coffee); color:white; }
-.product-card { border:0; border-radius:20px; overflow:hidden; background:white; height:100%; box-shadow:0 7px 25px rgba(0,0,0,.07); transition:.2s; }
-.product-card:hover { transform:translateY(-3px); }
-.product-img { width:100%; height:190px; object-fit:cover; }
-.product-body { padding:18px; }
-.price { color:var(--coffee2); font-size:1.15rem; font-weight:800; }
-.btn-coffee { background:var(--coffee); color:white; border:0; border-radius:12px; font-weight:700; padding:11px 16px; }
-.btn-coffee:hover { background:#24140e; color:white; }
-.cart { position:sticky; top:20px; background:white; border-radius:20px; box-shadow:0 8px 30px rgba(0,0,0,.09); overflow:hidden; }
-.cart-head { background:var(--coffee); color:white; padding:18px; }
-.cart-items { max-height:430px; overflow:auto; }
-.cart-item { padding:14px; border-bottom:1px solid #eee; }
-.qty-btn { width:30px; height:30px; border:1px solid #ddd; background:white; border-radius:8px; font-weight:bold; }
-.total-row { display:flex; justify-content:space-between; margin:9px 0; }
-.total-final { font-size:1.35rem; font-weight:900; color:var(--coffee); }
-.empty { padding:35px 15px; text-align:center; color:#888; }
-.form-control, .form-select { border-radius:11px; padding:11px; }
-.section-title { font-weight:800; color:var(--coffee); }
-.badge-cat { background:#eee3d8; color:var(--coffee); }
-@media(max-width:991px) { .cart { position:static; margin-top:25px; } }
+/* ===== MEJORAS DEL CARRITO Y PEDIDOS ===== */
+
+.product-card {
+    transition: all .3s ease;
+    border: 1px solid #eee;
+}
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(59,36,24,.15);
+}
+.product-img {
+    height: 210px;
+    transition: transform .4s ease;
+}
+.product-card:hover .product-img {
+    transform: scale(1.03);
+}
+.cart {
+    border: 1px solid #eee;
+}
+.cart-head {
+    background: linear-gradient(135deg, #3b2418, #805438);
+}
+
+.cart-item {
+    transition: background .2s ease;
+}
+.cart-item:hover {
+    background: #fcf8f4;
+}
+.qty-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #c9934a;
+    color: #3b2418;
+    background: white;
+    font-weight: bold;
+    transition: .2s;
+}
+.qty-btn:hover {
+    background: #3b2418;
+    color: white;
+}
+
+.btn-delete {
+    border: none;
+    background: #fff0f0;
+    color: #dc3545;
+    border-radius: 9px;
+    padding: 7px 11px;
+}
+
+.btn-delete:hover {
+    background: #dc3545;
+    color: white;
+}
+.cart-item-name {
+    font-weight: 700;
+    color: #3b2418;
+}
+.cart-price {
+    color: #805438;
+    font-weight: 800;
+}
+.cart-summary {
+    background: #faf6f1;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 10px;
+}
+
+.total-final {
+    border-top: 1px dashed #c9b8a8;
+    padding-top: 12px;
+    color: #3b2418;
+}
+.empty {
+    padding: 40px 15px;
+}
+.empty i {
+    color: #c9934a;
+}
+.btn-coffee {
+    transition: all .2s ease;
+}
+.btn-coffee:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(59,36,24,.2);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #c9934a;
+    box-shadow: 0 0 0 .2rem rgba(201,147,74,.15);
+}
+@media(max-width:768px) {
+    .hero {
+        padding: 30px 15px;
+    }
+    .product-img {
+        height: 180px;
+    }
+    .cart {
+        margin-top: 20px;
+    }
+}
 </style>
 </head>
 <body>
@@ -312,32 +389,121 @@ function guardarCarrito() { localStorage.setItem("carritoCafePedidos", JSON.stri
 
 function renderCarrito() {
     if (!carrito.length) {
-        cartItems.innerHTML = `<div class="empty"><i class="bi bi-basket2 fs-1"></i><p class="mb-0 mt-2">Tu carrito está vacío.</p></div>`;
+        cartItems.innerHTML = `
+            <div class="empty">
+                <i class="bi bi-cart-x fs-1"></i>
+                <h5 class="mt-3">Tu carrito está vacío</h5>
+                <p class="text-secondary">
+                    ¡Agrega tus productos favoritos!
+                </p>
+            </div>
+        `;
     } else {
-        cartItems.innerHTML = carrito.map((item, i) => `
+
+       cartItems.innerHTML = carrito.map((item, i) => `
             <div class="cart-item">
                 <div class="d-flex justify-content-between gap-2">
-                    <div><strong>${item.name}</strong><div class="small text-secondary">${item.size}</div><div class="small fw-bold">${money(item.price * item.cantidad)}</div></div>
-                    <button class="btn btn-sm text-danger" onclick="eliminarItem(${i})"><i class="bi bi-trash"></i></button>
+                    <div>
+                        <div class="cart-item-name">
+                            ${item.name}
+                        </div>
+                        <div class="small text-secondary">
+                            ${item.size}
+                        </div>
+                        <div class="cart-price mt-1">
+                            ${money(item.price * item.cantidad)}
+                        </div>
+                    </div>
+                    <button class="btn-delete"
+                        onclick="eliminarItem(${i})"
+                        title="Eliminar producto">
+                        <i class="bi bi-trash"></i>
+                    </button>
                 </div>
-                <div class="d-flex align-items-center gap-2 mt-2">
-                    <button class="qty-btn" onclick="cambiarCantidad(${i},-1)">−</button>
-                    <strong>${item.cantidad}</strong>
-                    <button class="qty-btn" onclick="cambiarCantidad(${i},1)">+</button>
+                <div class="d-flex align-items-center justify-content-between mt-3">
+
+                    <small class="text-secondary">
+                        Cantidad
+                    </small>
+                    <div class="d-flex align-items-center gap-3">
+                        <button class="qty-btn"
+                            onclick="cambiarCantidad(${i},-1)">
+                            −
+                        </button>
+                        <strong>${item.cantidad}</strong>
+                        <button class="qty-btn"
+                            onclick="cambiarCantidad(${i},1)">
+                            +
+                        </button>
                 </div>
-            </div>`).join("");
+                </div>
+            </div>
+        `).join("");
     }
-    const cantidad = carrito.reduce((s,i) => s + i.cantidad, 0);
-    const subtotal = carrito.reduce((s,i) => s + i.price * i.cantidad, 0);
-    const delivery = document.getElementById("tipoPedido").value === "delivery" && carrito.length ? 5 : 0;
-    document.getElementById("contador").textContent = `${cantidad} ${cantidad === 1 ? "producto" : "productos"}`;
-    document.getElementById("subtotal").textContent = money(subtotal);
-    document.getElementById("deliveryText").textContent = money(delivery);
-    document.getElementById("total").textContent = money(subtotal + delivery);
+
+    const cantidad = carrito.reduce(
+        (s, item) => s + item.cantidad, 0
+    );
+
+    const subtotal = carrito.reduce(
+        (s, item) => s + item.price * item.cantidad, 0
+    );
+
+    const delivery =
+        document.getElementById("tipoPedido").value === "delivery"
+        && carrito.length ? 5 : 0;
+
+    document.getElementById("contador").textContent =
+        `${cantidad} ${cantidad === 1 ? "producto" : "productos"}`;
+
+    document.getElementById("subtotal").textContent =
+        money(subtotal);
+
+    document.getElementById("deliveryText").textContent =
+        money(delivery);
+
+    document.getElementById("total").textContent =
+        money(subtotal + delivery);
+
+    // Desactivar vaciar cuando no hay productos
+    document.getElementById("vaciar").disabled =
+        carrito.length === 0;
 }
 
-function cambiarCantidad(index, cambio) { carrito[index].cantidad += cambio; if (carrito[index].cantidad <= 0) { carrito.splice(index,1); } guardarCarrito(); }
-function eliminarItem(index) { carrito.splice(index,1); guardarCarrito(); }
+function cambiarCantidad(index, cambio) {
+
+    if (!carrito[index]) return;
+
+    carrito[index].cantidad += cambio;
+
+    if (carrito[index].cantidad <= 0) {
+        carrito.splice(index, 1);
+    }
+
+    guardarCarrito();
+}
+
+function eliminarItem(index) {
+
+    if (!carrito[index]) return;
+
+    carrito.splice(index, 1);
+
+    guardarCarrito();
+}
+
+document.getElementById("vaciar").addEventListener("click", () => {
+
+    if (!carrito.length) return;
+
+    if (confirm("¿Estás seguro de que deseas vaciar tu carrito?")) {
+
+        carrito = [];
+
+        guardarCarrito();
+    }
+
+});
 document.getElementById("vaciar").addEventListener("click", () => { carrito = []; guardarCarrito(); });
 
 document.querySelectorAll(".category-btn").forEach(btn => {
