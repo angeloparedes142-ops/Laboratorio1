@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: techlab-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: techlab
+      MYSQL_USER: ${TECHLAB_DB_USER:-techlab}
+      MYSQL_PASSWORD: ${TECHLAB_DB_PASSWORD:?Define TECHLAB_DB_PASSWORD en la terminal}
+      MYSQL_ROOT_PASSWORD: ${TECHLAB_ROOT_PASSWORD:?Define TECHLAB_ROOT_PASSWORD en la terminal}
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - techlab_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  techlab_mysql_data:

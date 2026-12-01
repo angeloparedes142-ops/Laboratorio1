@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | COFFEE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --cafe-900: #3b2416;
+            --cafe-700: #5e3d2a;
+            --cafe-600: #6b4226;
+            --crema:    #f7f3ee;
+            --beige:    #f0e0d4;
+            --dorado:   #d2b48c;
+            --linea:    #e8dfd6;
+            --texto:    #2b1a10;
+            --texto-suave: #6f6258;
+        }
+
+        body {
+            font-family: "Raleway", system-ui, -apple-system, sans-serif;
+            background-color: var(--crema);
+            color: var(--texto);
+        }
+
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid var(--dorado);
+            outline-offset: 2px;
+        }
+
+        /* Navbar */
+        .navbar-coffee {
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--linea);
+        }
+        .navbar-coffee .navbar-brand strong {
+            color: var(--cafe-900);
+            letter-spacing: 0.08em;
+        }
+        .navbar-coffee .nav-link {
+            color: var(--texto-suave);
+            font-weight: 700;
+            border-radius: 10px;
+            transition: color .2s, background-color .2s;
+        }
+        .navbar-coffee .nav-link:hover,
+        .navbar-coffee .nav-link.active {
+            color: var(--cafe-900);
+            background-color: var(--beige);
+        }
+
+        /* Hero */
+        .hero-home {
+            background:
+                linear-gradient(120deg, rgba(43, 26, 16, 0.86) 0%, rgba(94, 61, 42, 0.72) 100%),
+                url('/imagenes/header.jpg') center/cover no-repeat;
+            color: #fff;
+            padding: 4.5rem 0 4rem;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            background-color: rgba(240, 224, 212, 0.18);
+            border: 1px solid rgba(240, 224, 212, 0.38);
+            color: #f9eadc;
+            font-size: .82rem;
+            font-weight: 700;
+            padding: .35rem .85rem;
+            border-radius: 999px;
+        }
+        .hero-home h1 {
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+        .hero-home p.lead {
+            color: #efe2d7;
+            max-width: 620px;
+        }
+
+        /* Botones */
+        .btn-cafe {
+            --bs-btn-color: #fff;
+            --bs-btn-bg: var(--cafe-900);
+            --bs-btn-border-color: var(--cafe-900);
+            --bs-btn-hover-color: #fff;
+            --bs-btn-hover-bg: var(--cafe-700);
+            --bs-btn-hover-border-color: var(--cafe-700);
+            border-radius: 12px;
+            font-weight: 700;
+        }
+        .btn-dorado {
+            background-color: var(--dorado);
+            border: 1px solid var(--dorado);
+            color: var(--cafe-900);
+            border-radius: 12px;
+            font-weight: 700;
+        }
+        .btn-dorado:hover {
+            background-color: #c5a275;
+            border-color: #c5a275;
+            color: var(--cafe-900);
+        }
+        .btn-outline-cafe {
+            color: var(--cafe-900);
+            border: 1px solid var(--linea);
+            background: #fff;
+            border-radius: 12px;
+            font-weight: 700;
+        }
+        .btn-outline-cafe:hover {
+            background-color: var(--beige);
+            border-color: var(--beige);
+            color: var(--cafe-900);
+        }
+        .btn-outline-crema {
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 12px;
+            font-weight: 700;
+        }
+        .btn-outline-crema:hover {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #fff;
+        }
+
+        /* Franja de estado / estadisticas */
+        .stats-bar {
+            margin-top: -1.75rem;
+            position: relative;
+            z-index: 2;
+        }
+        .stat-box {
+            background: #fff;
+            border: 1px solid var(--linea);
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(59, 36, 22, 0.08);
+        }
+        .stat-number {
+            color: var(--cafe-600);
+            font-weight: 800;
+            font-size: 1.5rem;
+            line-height: 1.1;
+        }
+
+        /* Tarjetas de productos */
+        .section-kicker {
+            color: var(--cafe-600);
+            font-weight: 800;
+            font-size: .82rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+        .section-heading {
+            color: var(--cafe-900);
+            font-weight: 800;
+        }
+        .catalog-card {
+            border: 1px solid var(--linea);
+            border-radius: 18px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 3px 14px rgba(59, 36, 22, 0.07);
+            transition: transform .22s ease, box-shadow .22s ease;
+        }
+        .catalog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 26px rgba(59, 36, 22, 0.14);
+        }
+        .catalog-card img {
+            height: 230px;
+            object-fit: cover;
+        }
+        .badge-cat {
+            background: var(--beige);
+            color: var(--cafe-900);
+            font-size: .72rem;
+            font-weight: 700;
+            padding: .28rem .65rem;
+            border-radius: 999px;
+        }
+
+        /* Accesos rapidos / experiencia */
+        .feature-tile {
+            background: #fff;
+            border: 1px solid var(--linea);
+            border-radius: 16px;
+            transition: border-color .2s, transform .2s;
+        }
+        .feature-tile:hover {
+            border-color: var(--dorado);
+            transform: translateY(-2px);
+        }
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background-color: var(--beige);
+            color: var(--cafe-900);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        /* Footer */
+        .footer-cafe {
+            background-color: var(--cafe-900);
+            color: #fff;
+        }
+        .footer-cafe .text-soft {
+            color: #d9c7b8;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<!-- NAVEGACION -->
+<header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-coffee py-3 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
+                <img th:src="@{/imagenes/logo.svg}" alt="Logo COFFEE" style="width: 40px; height: 40px; object-fit: contain;" class="me-2">
+                <strong class="fs-4">COFFEE</strong>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHome" aria-label="Abrir navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarHome">
+                <ul class="navbar-nav align-items-lg-center gap-1 mt-3 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link active px-3" th:href="@{/}">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" th:href="@{/coffe}">Café</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" th:href="@{/postres}">Postres</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" th:href="@{/promociones}">Promociones</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" th:href="@{/pedidos}">Pedidos</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" th:href="@{/reservaciones}">Reservaciones</a></li>
+
+                    <li class="nav-item ms-lg-2" th:if="${!security.authenticated}">
+                        <a class="btn btn-cafe btn-sm px-3 py-2" th:href="@{/login}">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>Iniciar sesión
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-2" th:if="${security.authenticated}">
+                        <a class="nav-link px-3" th:href="@{/perfil}">
+                            <i class="bi bi-person-circle me-1"></i><span th:text="${security.username}">usuario</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" th:if="${security.authenticated}">
+                        <form th:action="@{/logout}" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-outline-cafe btn-sm px-3 py-2">
+                                <i class="bi bi-box-arrow-right me-1"></i>Salir
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- HERO PRINCIPAL -->
+<section class="hero-home">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <span class="hero-badge mb-3">
+                    <i class="bi bi-cup-hot-fill"></i> Cafetería de Especialidad · Coffee Avengers
+                </span>
+                <h1 class="display-5 mb-3">Granos peruanos recién molidos y repostería artesanal en cada taza.</h1>
+                <p class="lead mb-4">
+                    Explora nuestro catálogo actualizado en tiempo real, arma tu pedido o reserva una mesa en segundos.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a th:href="@{/coffe}" class="btn btn-dorado px-4 py-2">
+                        <i class="bi bi-cup-hot me-1"></i>Ver Menú de Café
+                    </a>
+                    <a th:href="@{/postres}" class="btn btn-outline-crema px-4 py-2">
+                        Explorar Postres
+                    </a>
+                    <a th:href="@{/reservaciones}" class="btn btn-outline-crema px-4 py-2">
+                        <i class="bi bi-calendar-check me-1"></i>Reservar Mesa
+                    </a>
+                    <a th:if="${security.admin}" th:href="@{/coffe/nuevo}" class="btn btn-light fw-bold px-3 py-2" style="border-radius: 12px; color: var(--cafe-900);">
+                        <i class="bi bi-plus-circle me-1"></i>Nueva Bebida (Admin)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FRANJA DE RESUMEN CON DATOS REALES DE BD -->
+<section class="stats-bar">
+    <div class="container">
+        <div class="stat-box p-3 p-md-4">
+            <div class="row g-3 text-center text-md-start align-items-center">
+                <div class="col-6 col-md-3">
+                    <div class="stat-number" th:text="${totalCafes}">15</div>
+                    <div class="small text-muted fw-semibold">Bebidas de Café</div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-number" th:text="${totalPostres}">11</div>
+                    <div class="small text-muted fw-semibold">Postres Artesanales</div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-number">8am – 9pm</div>
+                    <div class="small text-muted fw-semibold">Horario Diario</div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div th:if="${security.authenticated}">
+                        <span class="badge-cat d-inline-block mb-1"
+                              th:text="${security.admin} ? 'Sesión Administrador' : 'Sesión Estudiante'">Sesión activa</span>
+                        <div class="small text-muted fw-semibold">
+                            Hola, <strong th:text="${security.username}">usuario</strong> ·
+                            <a th:href="@{/perfil}" class="text-decoration-none" style="color: var(--cafe-600);">Ver perfil</a>
+                        </div>
+                    </div>
+                    <div th:if="${!security.authenticated}">
+                        <div class="stat-number fs-5">Acceso seguro</div>
+                        <div class="small text-muted fw-semibold">
+                            <a th:href="@{/login}" class="text-decoration-none" style="color: var(--cafe-600);">Inicia sesión aquí →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTENIDO PRINCIPAL -->
+<main class="container py-5 flex-grow-1">
+
+    <!-- CATÁLOGO PRINCIPAL -->
+    <section class="mb-5">
+        <div class="text-center mb-4">
+            <span class="section-kicker">Catálogo</span>
+            <h2 class="section-heading h1 mt-1 mb-2">Nuestros Productos</h2>
+            <p class="text-muted mb-0">Descubre nuestras tres líneas principales preparadas al momento.</p>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            <!-- CAFÉ -->
+            <article class="col">
+                <div class="card catalog-card h-100">
+                    <img th:src="@{/imagenes/cafee.jpg}" class="card-img-top" alt="Café de especialidad" loading="lazy">
+                    <div class="card-body d-flex flex-column p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h3 class="h5 fw-bold mb-0" style="color: var(--cafe-900);">COFFEE</h3>
+                            <span class="badge-cat" th:text="${totalCafes} + ' opciones'">15 opciones</span>
+                        </div>
+                        <p class="card-text text-muted small flex-grow-1">
+                            Empieza tu día o date un break con nuestro café de especialidad recién preparado, en versiones calientes y frías.
+                        </p>
+                        <a th:href="@{/coffe}" class="btn btn-cafe mt-3 w-100">
+                            Explorar Café <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- POSTRES -->
+            <article class="col">
+                <div class="card catalog-card h-100">
+                    <img th:src="@{/imagenes/postres.jpg}" class="card-img-top" alt="Postres artesanales" loading="lazy">
+                    <div class="card-body d-flex flex-column p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h3 class="h5 fw-bold mb-0" style="color: var(--cafe-900);">POSTRES</h3>
+                            <span class="badge-cat" th:text="${totalPostres} + ' opciones'">11 opciones</span>
+                        </div>
+                        <p class="card-text text-muted small flex-grow-1">
+                            Hechos con ingredientes reales y cero preservantes. Desde cheesecakes y tiramisú hasta tortas y rollos de canela.
+                        </p>
+                        <a th:href="@{/postres}" class="btn btn-cafe mt-3 w-100">
+                            Explorar Postres <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROMOCIONES -->
+            <article class="col">
+                <div class="card catalog-card h-100">
+                    <img th:src="@{/imagenes/promo.jpg}" class="card-img-top" alt="Promociones y descuentos" loading="lazy">
+                    <div class="card-body d-flex flex-column p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h3 class="h5 fw-bold mb-0" style="color: var(--cafe-900);">DESCUENTOS</h3>
+                            <span class="badge-cat">Combos y 2x1</span>
+                        </div>
+                        <p class="card-text text-muted small flex-grow-1">
+                            Porque darte un gustito no debería costar tanto. Aprovecha nuestros combos mañaneros y descuentos especiales.
+                        </p>
+                        <a th:href="@{/promociones}" class="btn btn-cafe mt-3 w-100">
+                            Ver Promociones <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- SERVICIOS Y ACCESOS DIRECTOS -->
+    <section class="pt-2">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <a th:href="@{/pedidos}" class="text-decoration-none text-reset d-block h-100">
+                    <div class="feature-tile p-4 h-100 d-flex align-items-start gap-3">
+                        <span class="feature-icon flex-shrink-0"><i class="bi bi-bag-check"></i></span>
+                        <div>
+                            <h3 class="h6 fw-bold mb-1" style="color: var(--cafe-900);">Arma tu Pedido</h3>
+                            <p class="small text-muted mb-0">Elige bebidas y postres para local, llevar o delivery.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a th:href="@{/reservaciones}" class="text-decoration-none text-reset d-block h-100">
+                    <div class="feature-tile p-4 h-100 d-flex align-items-start gap-3">
+                        <span class="feature-icon flex-shrink-0"><i class="bi bi-calendar2-heart"></i></span>
+                        <div>
+                            <h3 class="h6 fw-bold mb-1" style="color: var(--cafe-900);">Reserva tu Mesa</h3>
+                            <p class="small text-muted mb-0">Agenda reuniones, cumpleaños o una visita casual con confirmación inmediata.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a th:href="${security.authenticated} ? @{/perfil} : @{/login}" class="text-decoration-none text-reset d-block h-100">
+                    <div class="feature-tile p-4 h-100 d-flex align-items-start gap-3">
+                        <span class="feature-icon flex-shrink-0"><i class="bi bi-shield-lock"></i></span>
+                        <div>
+                            <h3 class="h6 fw-bold mb-1" style="color: var(--cafe-900);"
+                                th:text="${security.authenticated} ? 'Mi Cuenta y Roles' : 'Acceso de Usuarios'">Acceso de Usuarios</h3>
+                            <p class="small text-muted mb-0"
+                               th:text="${security.authenticated} ? 'Consulta tu perfil autenticado y permisos asignados.' : 'Inicia sesión como estudiante o administrador.'">
+                                Inicia sesión como estudiante o administrador.
+                            </p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- PIE DE PÁGINA -->
+<footer class="footer-cafe py-4 mt-auto">
+    <div class="container">
+        <div class="row g-3 align-items-center text-center text-md-start">
+            <div class="col-md-6">
+                <p class="mb-1 fw-bold fs-5">☕ COFFEE</p>
+                <p class="mb-0 small text-soft">Tu cafetería de especialidad · Coffee Avengers</p>
+            </div>
+            <div class="col-md-6 text-md-end small text-soft">
+                <div>Av. Los Almendros 245, San Isidro, Lima</div>
+                <div>Lun – Dom, 8:00 am – 9:00 pm</div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

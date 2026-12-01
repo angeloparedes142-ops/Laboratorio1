@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú de Café | COFFEE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        /* Paleta tomada de la imagen de referencia */
+        :root {
+            --cafe-900: #3b2416;   /* marrón oscuro (botones, títulos, footer) */
+            --cafe-700: #5e3d2a;   /* marrón medio (degradado del banner) */
+            --cafe-600: #6b4226;   /* precios */
+            --crema:    #f7f3ee;   /* fondo de página */
+            --beige:    #f0e0d4;   /* etiquetas / acentos suaves */
+            --linea:    #e8dfd6;   /* bordes */
+            --texto:    #2b1a10;
+            --texto-suave: #6f6258;
+        }
+
+        body { background-color: var(--crema); color: var(--texto); }
+        h1, h2, h3, .navbar-brand { color: var(--cafe-900); }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+            outline: 3px solid var(--cafe-700);
+            outline-offset: 2px;
+        }
+
+        /* Navbar */
+        .navbar { background: #fff !important; }
+        .navbar .nav-link { color: var(--texto-suave) !important; transition: color .2s; }
+        .navbar .nav-link:hover { color: var(--cafe-900) !important; }
+        .navbar-nav { background: transparent !important; }
+
+        /* Banner */
+        .hero {
+            background: linear-gradient(120deg, var(--cafe-900) 0%, var(--cafe-700) 100%);
+            color: #fff;
+            padding: 2.5rem 0;
+        }
+        .hero h1 { color: #fff; margin: 0; }
+        .hero p  { color: #e9d9cc; margin: .25rem 0 0; }
+
+        /* Botones */
+        .btn-cafe {
+            --bs-btn-color: #fff;
+            --bs-btn-bg: var(--cafe-900);
+            --bs-btn-border-color: var(--cafe-900);
+            --bs-btn-hover-color: #fff;
+            --bs-btn-hover-bg: var(--cafe-700);
+            --bs-btn-hover-border-color: var(--cafe-700);
+            --bs-btn-active-bg: var(--cafe-700);
+            --bs-btn-active-border-color: var(--cafe-700);
+            --bs-btn-focus-shadow-rgb: 94, 61, 42;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        .btn-outline-cafe {
+            --bs-btn-color: var(--cafe-900);
+            --bs-btn-border-color: var(--linea);
+            --bs-btn-hover-bg: var(--beige);
+            --bs-btn-hover-color: var(--cafe-900);
+            --bs-btn-hover-border-color: var(--beige);
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        /* Pestañas estilo "pastilla" */
+        #menuTabs { border: 0; gap: .5rem; }
+        #menuTabs .nav-link {
+            border: 1px solid var(--linea);
+            background: #fff;
+            color: var(--cafe-900);
+            border-radius: 999px;
+            padding: .45rem 1.25rem;
+            transition: all .2s;
+        }
+        #menuTabs .nav-link:hover { background: var(--beige); }
+        #menuTabs .nav-link.active {
+            background: var(--cafe-900);
+            border-color: var(--cafe-900);
+            color: #fff;
+        }
+
+        /* Tarjetas */
+        .producto {
+            border: 0;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(59, 36, 22, .08);
+            transition: transform .2s, box-shadow .2s;
+        }
+        .producto:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(59, 36, 22, .15); }
+        .producto .card-img-top { height: 200px; object-fit: cover; }
+        .producto .card-text { color: var(--texto-suave); font-size: .9rem; }
+        .badge-cat {
+            background: var(--beige);
+            color: #5a3a28;
+            font-size: .7rem;
+            font-weight: 700;
+            padding: .2rem .55rem;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+        .precio { color: var(--cafe-600); font-weight: 800; }
+
+        /* Tabla de precios */
+        .tabla-card { background: #fff; border-radius: 18px; box-shadow: 0 2px 10px rgba(59, 36, 22, .08); }
+        .table-cafe {
+            --bs-table-striped-bg: #faf5f0;
+            --bs-table-hover-bg: var(--beige);
+            --bs-table-color: var(--texto);
+        }
+        .table-cafe thead th { background: var(--cafe-900); color: #fff; border: 0; }
+        .table-cafe caption { color: var(--texto-suave); }
+
+        /* Acordeón */
+        .accordion-item { border-color: var(--linea); }
+        .accordion-button { color: var(--cafe-900); }
+        .accordion-button:not(.collapsed) { background: var(--beige); color: var(--cafe-900); box-shadow: none; }
+        .accordion-button:focus { border-color: var(--cafe-700); box-shadow: 0 0 0 .2rem rgba(94, 61, 42, .2); }
+        .accordion-button:not(.collapsed)::after { filter: sepia(1) saturate(3) hue-rotate(345deg); }
+
+        /* Modal y formulario */
+        .modal-content { border: 0; border-radius: 18px; overflow: hidden; }
+        .modal-header { background: linear-gradient(120deg, var(--cafe-900), var(--cafe-700)); color: #fff; }
+        .form-control:focus, .form-select:focus { border-color: var(--cafe-700); box-shadow: 0 0 0 .2rem rgba(94, 61, 42, .2); }
+        .form-label { color: var(--cafe-900); }
+
+        /* Footer */
+        .footer-cafe { background: var(--cafe-900); color: #fff; }
+        .footer-cafe .text-white-50 { color: #d9c7b8 !important; }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- CABECERA -->
+    <header th:fragment="cabecera" style="background-image: url('/imagenes/header.jpg'); background-size: cover; background-position: center;">
+        <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
+                    <img th:src="@{/imagenes/logo.svg}" alt="Logo" style="width: 40px; height: 40px; object-fit: contain;" class="me-2">
+                    <strong>COFFEE</strong>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Abrir navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav align-items-lg-center rounded px-3 py-1 gap-1">
+                        <li class="nav-item"><a class="nav-link fw-bold px-3" th:href="@{/}">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link fw-bold px-3 active" th:href="@{/coffe}">Café</a></li>
+                        <li class="nav-item"><a class="nav-link fw-bold px-3" th:href="@{/postres}">Postres</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-bold px-3" th:href="@{/pedidos}">
+                                <i class="bi bi-cart3 me-1"></i>Pedidos
+                                <span id="badgeCarrito" class="badge rounded-pill ms-1" style="background: var(--cafe-900); color: #fff;">0</span>
+                            </a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link fw-bold px-3" th:href="@{/reservaciones}">Reservaciones</a></li>
+                        <li class="nav-item" th:if="${!security.authenticated}">
+                            <a class="btn btn-cafe btn-sm ms-lg-2 px-3" th:href="@{/login}">
+                                <i class="bi bi-box-arrow-in-right me-1"></i>Iniciar sesión
+                            </a>
+                        </li>
+                        <li class="nav-item" th:if="${security.authenticated}">
+                            <a class="nav-link fw-bold px-3" th:href="@{/perfil}">
+                                <i class="bi bi-person-circle me-1"></i><span th:text="${security.username}">usuario</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" th:if="${security.authenticated}">
+                            <form th:action="@{/logout}" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-outline-cafe btn-sm ms-lg-1">
+                                    <i class="bi bi-box-arrow-right me-1"></i>Salir
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <h1 class="fw-bold">Nuestro Menú de Café <i class="bi bi-cup-hot-fill ms-1"></i></h1>
+                <p>Elige tus bebidas favoritas y pídelas al instante.</p>
+            </div>
+            <div th:if="${security.admin}">
+                <a class="btn btn-light fw-bold px-3 py-2" style="border-radius: 12px; color: var(--cafe-900);" th:href="@{/coffe/nuevo}">
+                    <i class="bi bi-plus-circle me-1"></i>Nueva bebida
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main class="container py-5 flex-grow-1">
+
+        <div class="alert alert-success alert-dismissible fade show" role="alert" th:if="${ok}">
+            <i class="bi bi-check-circle-fill me-2"></i><span th:text="${ok}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+
+        <ul class="nav mb-4" id="menuTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active fw-bold" id="calientes-tab" data-bs-toggle="tab" data-bs-target="#calientes" type="button" role="tab" aria-selected="true">
+                    <i class="bi bi-cup-hot me-1"></i>Bebidas Calientes (<span th:text="${#lists.size(calientes)}">0</span>)
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link fw-bold" id="frias-tab" data-bs-toggle="tab" data-bs-target="#frias" type="button" role="tab" aria-selected="false">
+                    <i class="bi bi-snow2 me-1"></i>Bebidas Frías (<span th:text="${#lists.size(frias)}">0</span>)
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="menuTabsContent">
+
+            <!-- BEBIDAS CALIENTES (dinámicas desde MySQL) -->
+            <div class="tab-pane fade show active" id="calientes" role="tabpanel" aria-labelledby="calientes-tab">
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                    <article class="col" th:each="c : ${calientes}">
+                        <div class="card producto h-100">
+                            <img th:src="@{${c.imagen}}" class="card-img-top" th:alt="${c.nombre}" loading="lazy"
+                                 onerror="this.onerror=null;this.src='/imagenes/cafee.jpg';">
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-start gap-2">
+                                    <h3 class="card-title h5 fw-bold mb-1">
+                                        <a class="text-decoration-none" style="color: var(--cafe-900);"
+                                           th:href="@{/coffe/{id}(id=${c.id})}" th:text="${c.nombre}">Café</a>
+                                    </h3>
+                                    <span class="badge-cat" th:text="${c.categoriaEtiqueta}">Café</span>
+                                </div>
+                                <p class="card-text flex-grow-1" th:text="${c.descripcion}">Descripción</p>
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <span class="precio" th:text="'Desde S/ ' + ${#numbers.formatDecimal(c.precioDesde, 1, 2)}">Desde S/ 6.00</span>
+                                    <button class="btn btn-cafe" type="button" data-bs-toggle="modal" data-bs-target="#modalPedido"
+                                            th:attr="data-cafe=${c.nombre},data-precio=${c.precioDesde},data-peque=${c.precioPeque},data-mediano=${c.precioMediano},data-grande=${c.precioGrande},data-cat=${c.categoriaNombre}">
+                                        <i class="bi bi-plus-lg me-1"></i>Pedir Ahora
+                                    </button>
+                                </div>
+                                <div class="d-flex gap-2 mt-3 pt-2 border-top" th:if="${security.admin}">
+                                    <a class="btn btn-outline-cafe btn-sm flex-fill" th:href="@{/coffe/{id}/editar(id=${c.id})}">
+                                        <i class="bi bi-pencil me-1"></i>Editar
+                                    </a>
+                                    <form th:action="@{/coffe/{id}/eliminar(id=${c.id})}" method="post" class="flex-fill"
+                                          onsubmit="return confirm('¿Eliminar esta bebida del catálogo?');">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm w-100" style="border-radius: 12px;">
+                                            <i class="bi bi-trash me-1"></i>Eliminar
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- BEBIDAS FRÍAS (dinámicas desde MySQL) -->
+            <div class="tab-pane fade" id="frias" role="tabpanel" aria-labelledby="frias-tab">
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                    <article class="col" th:each="c : ${frias}">
+                        <div class="card producto h-100">
+                            <img th:src="@{${c.imagen}}" class="card-img-top" th:alt="${c.nombre}" loading="lazy"
+                                 onerror="this.onerror=null;this.src='/imagenes/cafee.jpg';">
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-start gap-2">
+                                    <h3 class="card-title h5 fw-bold mb-1">
+                                        <a class="text-decoration-none" style="color: var(--cafe-900);"
+                                           th:href="@{/coffe/{id}(id=${c.id})}" th:text="${c.nombre}">Bebida Fría</a>
+                                    </h3>
+                                    <span class="badge-cat" th:text="${c.categoriaEtiqueta}">Fría</span>
+                                </div>
+                                <p class="card-text flex-grow-1" th:text="${c.descripcion}">Descripción</p>
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <span class="precio" th:text="'Desde S/ ' + ${#numbers.formatDecimal(c.precioDesde, 1, 2)}">Desde S/ 12.00</span>
+                                    <button class="btn btn-cafe" type="button" data-bs-toggle="modal" data-bs-target="#modalPedido"
+                                            th:attr="data-cafe=${c.nombre},data-precio=${c.precioDesde},data-peque=${c.precioPeque},data-mediano=${c.precioMediano},data-grande=${c.precioGrande},data-cat=${c.categoriaNombre}">
+                                        <i class="bi bi-plus-lg me-1"></i>Pedir Ahora
+                                    </button>
+                                </div>
+                                <div class="d-flex gap-2 mt-3 pt-2 border-top" th:if="${security.admin}">
+                                    <a class="btn btn-outline-cafe btn-sm flex-fill" th:href="@{/coffe/{id}/editar(id=${c.id})}">
+                                        <i class="bi bi-pencil me-1"></i>Editar
+                                    </a>
+                                    <form th:action="@{/coffe/{id}/eliminar(id=${c.id})}" method="post" class="flex-fill"
+                                          onsubmit="return confirm('¿Eliminar esta bebida del catálogo?');">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm w-100" style="border-radius: 12px;">
+                                            <i class="bi bi-trash me-1"></i>Eliminar
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- LISTA DE PRECIOS DINÁMICA -->
+        <section class="mt-5 pt-4">
+            <h2 class="fw-bold mb-4">Lista de Precios</h2>
+            <div class="table-responsive tabla-card p-3">
+                <table class="table table-cafe table-striped table-hover align-middle mb-0">
+                    <caption class="caption-top">Precios expresados en Soles (S/)</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Bebida</th>
+                            <th scope="col">Pequeño (8oz)</th>
+                            <th scope="col">Mediano (12oz)</th>
+                            <th scope="col">Grande (16oz)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="c : ${todos}">
+                            <th scope="row">
+                                <a class="text-decoration-none" style="color: var(--cafe-900);"
+                                   th:href="@{/coffe/{id}(id=${c.id})}" th:text="${c.nombre}">Bebida</a>
+                            </th>
+                            <td th:text="${c.precioPeque}">-</td>
+                            <td th:text="${c.precioMediano}">-</td>
+                            <td th:text="${c.precioGrande}">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- PREGUNTAS FRECUENTES -->
+        <section class="mt-5 pt-4 mb-5">
+            <h2 class="fw-bold mb-4">Preguntas Frecuentes</h2>
+            <div class="accordion shadow-sm" id="acordeonCafe">
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#preguntaUno" aria-expanded="true">
+                            ¿Tienen opciones de leche vegetal?
+                        </button>
+                    </h3>
+                    <div id="preguntaUno" class="accordion-collapse collapse show" data-bs-parent="#acordeonCafe">
+                        <div class="accordion-body">Sí, contamos con leche de almendras, avena y soya por un adicional de S/ 2.00.</div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#preguntaDos" aria-expanded="false">
+                            ¿Qué tipo de tostado utilizan?
+                        </button>
+                    </h3>
+                    <div id="preguntaDos" class="accordion-collapse collapse" data-bs-parent="#acordeonCafe">
+                        <div class="accordion-body">Utilizamos granos peruanos de especialidad con un tostado medio para equilibrar aroma y acidez.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer th:fragment="pie" class="footer-cafe py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-1 fw-semibold h5">COFFEE</p>
+            <p class="mb-0 text-white-50"><small>Tu cafetería de especialidad.</small></p>
+        </div>
+    </footer>
+
+    <!-- MODAL PERSONALIZAR PARA CARRITO -->
+    <div class="modal fade" id="modalPedido" tabindex="-1" aria-labelledby="tituloModal" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header text-white">
+                    <h1 class="modal-title fs-5 text-white" id="tituloModal">Personalizar para el carrito</h1>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <form id="formPedido" novalidate>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="cafeSeleccionado" class="form-label fw-bold">Café seleccionado</label>
+                            <input type="text" class="form-control" style="background: var(--crema);" id="cafeSeleccionado" name="cafe" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label for="nombreCliente" class="form-label fw-bold">Tu Nombre</label>
+                            <input type="text" class="form-control" id="nombreCliente" required minlength="3" placeholder="Ingresa tu nombre">
+                            <div class="invalid-feedback">Por favor, ingresa tu nombre (mínimo 3 letras).</div>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-7">
+                                <label for="tamanoCafe" class="form-label fw-bold">Tamaño</label>
+                                <select class="form-select" id="tamanoCafe" required></select>
+                                <div class="invalid-feedback">Elige un tamaño.</div>
+                            </div>
+                            <div class="col-5">
+                                <label for="cantidadCafe" class="form-label fw-bold">Cantidad</label>
+                                <div class="input-group">
+                                    <button class="btn btn-outline-cafe" type="button" id="btnMenos" aria-label="Disminuir cantidad">−</button>
+                                    <input type="number" class="form-control text-center fw-bold" id="cantidadCafe" value="1" min="1" max="20" required>
+                                    <button class="btn btn-outline-cafe" type="button" id="btnMas" aria-label="Aumentar cantidad">+</button>
+                                </div>
+                                <div class="invalid-feedback">Ingresa entre 1 y 20 unidades.</div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="tipoLeche" class="form-label fw-bold">Tipo de Leche</label>
+                            <select class="form-select" id="tipoLeche" required>
+                                <option value="">Selecciona una opción...</option>
+                                <option value="entera">Entera</option>
+                                <option value="deslactosada">Deslactosada</option>
+                                <option value="almendras">Almendras (+S/ 2.00)</option>
+                            </select>
+                            <div class="invalid-feedback">Debes elegir un tipo de leche.</div>
+                        </div>
+                        <div class="p-3 rounded-3 d-flex justify-content-between align-items-center" style="background: var(--crema); border: 1px solid var(--linea);">
+                            <div>
+                                <div class="small text-muted">Subtotal estimado</div>
+                                <div class="small" id="detallePrecioModal" style="color: var(--texto-suave);">S/ 0.00 c/u</div>
+                            </div>
+                            <strong class="fs-5" id="totalModal" style="color: var(--cafe-600);">S/ 0.00</strong>
+                        </div>
+                        <div id="alertaExito" class="alert alert-success d-none mt-3 mb-0" role="status"></div>
+                    </div>
+                    <div class="modal-footer d-flex flex-wrap gap-2">
+                        <button type="button" class="btn btn-outline-cafe" id="btnAgregarSeguir">
+                            <i class="bi bi-plus-circle me-1"></i>Agregar y seguir
+                        </button>
+                        <button type="submit" class="btn btn-cafe">
+                            <i class="bi bi-cart-check me-1"></i>Agregar e ir a Pedidos
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const CART_KEY = 'carritoCafePedidos';
+            const modalPedido = document.getElementById('modalPedido');
+            const formPedido = document.getElementById('formPedido');
+            const inputCafe = document.getElementById('cafeSeleccionado');
+            const nombreInput = document.getElementById('nombreCliente');
+            const tamanoSelect = document.getElementById('tamanoCafe');
+            const cantidadInput = document.getElementById('cantidadCafe');
+            const btnMenos = document.getElementById('btnMenos');
+            const btnMas = document.getElementById('btnMas');
+            const tipoLeche = document.getElementById('tipoLeche');
+            const detallePrecioModal = document.getElementById('detallePrecioModal');
+            const totalModal = document.getElementById('totalModal');
+            const alertaExito = document.getElementById('alertaExito');
+            const btnAgregarSeguir = document.getElementById('btnAgregarSeguir');
+            const badgeCarrito = document.getElementById('badgeCarrito');
+
+            let categoriaActualModal = 'calientes';
+
+            function parsearPrecio(texto) {
+                if (!texto || texto.trim() === '-') return null;
+                const match = String(texto).replace(',', '.').match(/\d+(\.\d+)?/);
+                return match ? Number(match[0]) : null;
+            }
+
+            function formatoSoles(valor) {
+                return 'S/ ' + Number(valor).toFixed(2);
+            }
+
+            function actualizarBadgeCarrito() {
+                if (!badgeCarrito) return;
+                const carrito = JSON.parse(localStorage.getItem(CART_KEY)) || [];
+                const totalItems = carrito.reduce((sum, item) => sum + (Number(item.cantidad) || 0), 0);
+                badgeCarrito.textContent = totalItems;
+            }
+
+            function obtenerPrecioUnitario() {
+                const opcion = tamanoSelect.options[tamanoSelect.selectedIndex];
+                const base = opcion ? Number(opcion.dataset.price || 0) : 0;
+                const extraLeche = tipoLeche.value === 'almendras' ? 2 : 0;
+                return base + extraLeche;
+            }
+
+            function actualizarResumenPrecio() {
+                const unitario = obtenerPrecioUnitario();
+                const cantidad = Math.max(1, Math.min(20, Number(cantidadInput.value) || 1));
+                detallePrecioModal.textContent = `${formatoSoles(unitario)} c/u`;
+                totalModal.textContent = formatoSoles(unitario * cantidad);
+            }
+
+            function guardarEnCarrito(irAPedidos) {
+                formPedido.classList.add('was-validated');
+                if (!formPedido.checkValidity()) {
+                    const primerError = formPedido.querySelector(':invalid');
+                    if (primerError) primerError.focus();
+                    return;
+                }
+
+                const opcionTamano = tamanoSelect.options[tamanoSelect.selectedIndex];
+                const nombreTamano = opcionTamano ? opcionTamano.dataset.label : 'Mediano';
+                const lecheTexto = tipoLeche.options[tipoLeche.selectedIndex].text;
+                const cantidad = Math.max(1, Math.min(20, Number(cantidadInput.value) || 1));
+                const precioUnitario = obtenerPrecioUnitario();
+                const detalleSize = `${nombreTamano} · Leche ${lecheTexto}`;
+                const key = `${inputCafe.value}-${detalleSize}`;
+
+                const carrito = JSON.parse(localStorage.getItem(CART_KEY)) || [];
+                const existente = carrito.find(item => item.key === key);
+                if (existente) {
+                    existente.cantidad = (Number(existente.cantidad) || 0) + cantidad;
+                } else {
+                    carrito.push({
+                        key: key,
+                        name: inputCafe.value,
+                        size: detalleSize,
+                        price: precioUnitario,
+                        cantidad: cantidad,
+                        category: categoriaActualModal
+                    });
+                }
+                localStorage.setItem(CART_KEY, JSON.stringify(carrito));
+                localStorage.setItem('ultimoClienteCafe', nombreInput.value.trim());
+                actualizarBadgeCarrito();
+
+                if (irAPedidos) {
+                    window.location.href = '/pedidos';
+                    return;
+                }
+
+                alertaExito.innerHTML = `¡Se agregaron <strong>${cantidad}</strong> × <strong>${inputCafe.value}</strong> al pedido! `
+                    + `<a href="/pedidos" class="alert-link">Ver cuenta en Pedidos →</a>`;
+                alertaExito.classList.remove('d-none');
+                cantidadInput.value = 1;
+                actualizarResumenPrecio();
+                formPedido.classList.remove('was-validated');
+            }
+
+            if (modalPedido) {
+                modalPedido.addEventListener('show.bs.modal', (event) => {
+                    const boton = event.relatedTarget;
+                    const nombreCafe = boton.getAttribute('data-cafe');
+                    const cat = (boton.getAttribute('data-cat') || '').toLowerCase();
+                    categoriaActualModal = cat.includes('frio') ? 'frias' : 'calientes';
+
+                    inputCafe.value = nombreCafe;
+                    const ultimoNombre = localStorage.getItem('ultimoClienteCafe');
+                    if (ultimoNombre && !nombreInput.value) {
+                        nombreInput.value = ultimoNombre;
+                    }
+
+                    // Cargar tamaños disponibles del café seleccionado
+                    tamanoSelect.innerHTML = '';
+                    const posibles = [
+                        { label: 'Pequeño (8oz)', raw: boton.getAttribute('data-peque') },
+                        { label: 'Mediano (12oz)', raw: boton.getAttribute('data-mediano') },
+                        { label: 'Grande (16oz)', raw: boton.getAttribute('data-grande') }
+                    ];
+                    posibles.forEach(p => {
+                        const val = parsearPrecio(p.raw);
+                        if (val !== null) {
+                            const opt = document.createElement('option');
+                            opt.value = p.label;
+                            opt.dataset.label = p.label;
+                            opt.dataset.price = val;
+                            opt.textContent = `${p.label} — ${formatoSoles(val)}`;
+                            tamanoSelect.appendChild(opt);
+                        }
+                    });
+                    if (tamanoSelect.options.length === 0) {
+                        const base = parsearPrecio(boton.getAttribute('data-precio')) || 10;
+                        const opt = document.createElement('option');
+                        opt.value = 'Estándar';
+                        opt.dataset.label = 'Estándar';
+                        opt.dataset.price = base;
+                        opt.textContent = `Estándar — ${formatoSoles(base)}`;
+                        tamanoSelect.appendChild(opt);
+                    }
+
+                    cantidadInput.value = 1;
+                    tipoLeche.value = '';
+                    formPedido.classList.remove('was-validated');
+                    alertaExito.classList.add('d-none');
+                    alertaExito.textContent = '';
+                    actualizarResumenPrecio();
+                });
+
+                modalPedido.addEventListener('shown.bs.modal', () => {
+                    if (!nombreInput.value) {
+                        nombreInput.focus();
+                    } else {
+                        cantidadInput.focus();
+                    }
+                });
+            }
+
+            if (btnMenos) {
+                btnMenos.addEventListener('click', () => {
+                    cantidadInput.value = Math.max(1, (Number(cantidadInput.value) || 1) - 1);
+                    actualizarResumenPrecio();
+                });
+            }
+            if (btnMas) {
+                btnMas.addEventListener('click', () => {
+                    cantidadInput.value = Math.min(20, (Number(cantidadInput.value) || 1) + 1);
+                    actualizarResumenPrecio();
+                });
+            }
+            if (tamanoSelect) tamanoSelect.addEventListener('change', actualizarResumenPrecio);
+            if (tipoLeche) tipoLeche.addEventListener('change', actualizarResumenPrecio);
+            if (cantidadInput) cantidadInput.addEventListener('input', actualizarResumenPrecio);
+
+            if (btnAgregarSeguir) {
+                btnAgregarSeguir.addEventListener('click', () => guardarEnCarrito(false));
+            }
+            if (formPedido) {
+                formPedido.addEventListener('submit', (event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    guardarEnCarrito(true);
+                });
+            }
+
+            actualizarBadgeCarrito();
+        });
+    </script>
+</body>
+</html>
