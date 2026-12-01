@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mi Perfil y Panel VIP | COFFEE TECHLAB</title>
-    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/styles.css}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -13,25 +13,34 @@
 </head>
 <body class="bg-light position-relative">
 
-<!-- HEADER PRINCIPAL -->
 <header th:style="'background-image: url(' + @{/imagenes/header.jpg} + '); background-size: cover; background-position: center; min-height: 160px;'">
-    <nav class="navbar navbar-expand-lg" style="background-color: rgba(210, 180, 140, 0.95); padding: 15px 0;">
+    <nav class="navbar navbar-expand-lg" aria-label="Navegación principal" style="background-color: rgba(210, 180, 140, 0.95); padding: 15px 0;">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
-                <img th:src="@{/imagenes/logo.svg}" alt="Logo" style="width: 50px; height: 50px; object-fit: contain;" class="me-2">
+                <img th:src="@{/imagenes/logo.svg}" alt="Logo Coffee TechLab" style="width: 50px; height: 50px; object-fit: contain;" class="me-2">
                 <strong style="color: #333; font-size: 1.5rem;">COFFEE TECHLAB</strong>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Mostrar menú">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-                <ul class="navbar-nav bg-white rounded px-3 py-1 shadow-sm">
+                <ul class="navbar-nav align-items-lg-center bg-white rounded px-3 py-1 shadow-sm">
                     <li class="nav-item"><a class="nav-link text-dark fw-bold px-3" th:href="@{/}">Inicio</a></li>
                     <li class="nav-item"><a class="nav-link text-dark fw-bold px-3" th:href="@{/pedidos}">Pedidos</a></li>
                     <li class="nav-item"><a class="nav-link text-dark fw-bold px-3" th:href="@{/reservaciones}">Reservaciones</a></li>
                     <li class="nav-item"><a class="nav-link text-dark fw-bold px-3" th:href="@{/promociones}">Promociones</a></li>
-                    <li class="nav-item"><a class="nav-link text-dark fw-bold px-3 active" th:href="@{/usuario}">Mi Perfil</a></li>
-                    <li class="nav-item"><a class="nav-link text-dark fw-bold px-3" th:href="@{/pedidos}">🛒 Carrito <span id="contador-carrito" class="badge bg-danger rounded-pill">3</span></a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-bold px-3 active" aria-current="page" th:href="@{/usuario}">Mi Perfil</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fw-bold px-3" th:href="@{/pedidos}">
+                            🛒 Carrito <span id="contador-carrito" class="badge bg-danger rounded-pill">3</span>
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-2" th:if="${security != null and security.authenticated}">
+                        <form method="post" th:action="@{/logout}" class="d-inline">
+                            <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                            <button type="submit" class="btn btn-outline-danger btn-sm fw-bold">Cerrar sesión</button>
+                        </form>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -40,32 +49,33 @@
 
 <main class="container my-5 pb-5">
     <div class="row g-4">
-        
+
         <!-- COLUMNA IZQUIERDA: RESUMEN DEL PERFIL Y VIP -->
         <div class="col-lg-4">
-            
-            <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
-                <div class="card-header text-center text-white p-4 border-0" th:style="'background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url(' + @{/imagenes/fondo-cafe.jfif} + ') center/cover;'">
-                    <img th:src="@{/imagenes/foto.jfif}" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Omar Balvin" class="rounded-circle border border-4 border-warning shadow mb-3" style="width: 120px; height: 120px; object-fit: cover;">
-                    <h4 class="fw-bold mb-0">Omar Balvin Chacchi</h4>
+            <section class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4 bg-white text-dark" aria-label="Resumen de cuenta">
+                <div class="card-header text-center text-white p-4 border-0" th:style="'background: linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.72)), url(\'' + @{/imagenes/fondo cafe.jfif} + '\') center/cover;'">
+                    <img th:src="@{/imagenes/foto.jfif}" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Foto de perfil de Omar Balvin" class="rounded-circle border border-4 border-warning shadow mb-3" style="width: 120px; height: 120px; object-fit: cover;">
+                    <h1 class="h4 fw-bold mb-1" id="perfilNombreTitulo"
+                        th:text="${security != null and security.authenticated ? security.username : 'Omar Balvin Chacchi'}">Omar Balvin Chacchi</h1>
                     <p class="text-warning fw-semibold mb-1">👑 Miembro VIP Gold Level</p>
-                    <small class="text-light opacity-75">Systems & Software Engineer</small>
+                    <span class="badge bg-light text-dark fw-bold"
+                          th:text="${security != null and security.admin ? 'Rol: Administrador' : 'Rol: Cliente / Estudiante'}">Rol: Cliente / Estudiante</span>
                 </div>
-                
+
                 <div class="card-body p-4 bg-white">
                     <div class="vip-points-card p-3 rounded-3 mb-3 text-center">
                         <small class="text-light text-uppercase fw-bold d-block mb-1">Puntos Acumulados</small>
                         <span class="display-5 fw-extrabold text-warning d-block" id="puntosUsuario">850</span>
-                        <small class="text-light">¡Faltan solo 150 pts para un café gratis!</small>
+                        <small class="text-light" id="textoMetaPuntos">¡Faltan solo 150 pts para un café gratis!</small>
                     </div>
 
                     <div class="mb-3">
                         <div class="d-flex justify-content-between small fw-bold mb-1">
                             <span>Progreso Nivel Diamond</span>
-                            <span>85%</span>
+                            <span id="porcentajeNivel">85%</span>
                         </div>
                         <div class="progress" style="height: 10px;">
-                            <div class="progress-bar progress-bar-custom progress-bar-striped progress-bar-animated" role="progressbar" style="width: 85%;"></div>
+                            <div class="progress-bar progress-bar-custom progress-bar-striped progress-bar-animated" id="barraProgresoNivel" role="progressbar" style="width: 85%;" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso nivel Diamond"></div>
                         </div>
                     </div>
 
@@ -84,47 +94,54 @@
                         </li>
                     </ul>
                 </div>
-            </div>
-
+            </section>
         </div>
 
         <!-- COLUMNA DERECHA: SECCIONES EXTENDIDAS -->
         <div class="col-lg-8">
-            
-            <!-- HISTORIAL DE PEDIDOS RECIENTES -->
-            <section class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white" id="secHistorial">
-                <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
-                    <h5 class="fw-bold mb-0 text-dark">📜 Historial de Pedidos Recientes</h5>
-                    <span class="badge bg-success">3 Pedidos realizados</span>
+
+            <!-- HISTORIAL DE PEDIDOS RECIENTES CON FILTRO -->
+            <section class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white text-dark" id="secHistorial" aria-labelledby="tituloHistorial">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 border-bottom pb-2">
+                    <h2 id="tituloHistorial" class="h5 fw-bold mb-0 text-dark">📜 Historial de Pedidos Recientes</h2>
+                    <div class="d-flex align-items-center gap-2">
+                        <label for="filtroEstadoPedido" class="visually-hidden">Filtrar historial por estado</label>
+                        <select id="filtroEstadoPedido" class="form-select form-select-sm fw-bold">
+                            <option value="TODOS">Todos (3)</option>
+                            <option value="PREPARACION">En preparación</option>
+                            <option value="ENTREGADO">Entregados</option>
+                        </select>
+                        <span class="badge bg-success" id="badgeTotalPedidos" role="status">3 Pedidos</span>
+                    </div>
                 </div>
 
                 <div class="table-responsive">
-                    <table class="table table-hover align-middle">
+                    <table class="table table-hover align-middle mb-0" id="tablaHistorialPedidos">
                         <thead class="table-light">
                             <tr>
-                                <th>N° Pedido</th>
-                                <th>Fecha</th>
-                                <th>Items</th>
-                                <th>Total</th>
-                                <th>Estado</th>
+                                <th scope="col">N° Pedido</th>
+                                <th scope="col">Fecha</th>
+                                <th scope="col">Ítems</th>
+                                <th scope="col">Total</th>
+                                <th scope="col">Estado</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
+                            <tr data-estado="PREPARACION">
                                 <td class="fw-bold">#ORD-2026-891</td>
                                 <td>30 Oct 2026</td>
                                 <td>2x Cappuccino, 1x Croissant</td>
                                 <td class="fw-bold">S/ 26.50</td>
                                 <td><span class="badge bg-warning text-dark">⏳ En preparación</span></td>
                             </tr>
-                            <tr>
+                            <tr data-estado="ENTREGADO">
                                 <td class="fw-bold">#ORD-2026-754</td>
                                 <td>25 Oct 2026</td>
                                 <td>1x Frappé Moka XL, 1x Rosca</td>
                                 <td class="fw-bold">S/ 29.50</td>
                                 <td><span class="badge bg-success">✅ Entregado</span></td>
                             </tr>
-                            <tr>
+                            <tr data-estado="ENTREGADO">
                                 <td class="fw-bold">#ORD-2026-610</td>
                                 <td>18 Oct 2026</td>
                                 <td>1x Pack Coffee Lover Pro</td>
@@ -137,59 +154,65 @@
             </section>
 
             <!-- PRODUCTOS FAVORITOS Y RECOMENDADOS -->
-            <section class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white" id="secFavoritos">
-                <h5 class="fw-bold mb-3 border-bottom pb-2 text-dark">❤️ Mis Favoritos Frecuentes</h5>
+            <section class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white text-dark" id="secFavoritos" aria-labelledby="tituloFavoritos">
+                <h2 id="tituloFavoritos" class="h5 fw-bold mb-3 border-bottom pb-2 text-dark">❤️ Mis Favoritos Frecuentes</h2>
                 <div class="row row-cols-1 row-cols-sm-3 g-3">
                     <div class="col text-center">
                         <div class="p-3 border rounded-3 bg-light h-100 d-flex flex-column justify-content-between">
-                            <img th:src="@{/imagenes/capuchino.jfif}" src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=300&q=80" alt="Capuccino" class="rounded-3 mb-2 w-100" style="height: 110px; object-fit: cover;">
-                            <h6 class="fw-bold mb-1">Cappuccino Italiano</h6>
+                            <img th:src="@{/imagenes/capuchino.jfif}" src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=300&q=80" alt="Cappuccino Italiano" class="rounded-3 mb-2 w-100" style="height: 110px; object-fit: cover;">
+                            <h3 class="h6 fw-bold mb-1">Cappuccino Italiano</h3>
                             <small class="text-muted d-block mb-2">Pedido 8 veces</small>
-                            <button class="btn btn-outline-dark btn-sm w-100 fw-bold mt-auto" onclick="alert('¡Añadido al carrito!')">Pedir de nuevo</button>
+                            <button type="button" class="btn btn-outline-dark btn-sm w-100 fw-bold mt-auto btn-reordenar-fav" data-nombre="Cappuccino Italiano" data-precio="12.00">Pedir de nuevo</button>
                         </div>
                     </div>
                     <div class="col text-center">
                         <div class="p-3 border rounded-3 bg-light h-100 d-flex flex-column justify-content-between">
-                            <img th:src="@{/imagenes/roscas.jfif}" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=300&q=80" alt="Roscas" class="rounded-3 mb-2 w-100" style="height: 110px; object-fit: cover;">
-                            <h6 class="fw-bold mb-1">Roscas Glaseadas</h6>
+                            <img th:src="@{/imagenes/roscas.jfif}" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=300&q=80" alt="Roscas Glaseadas" class="rounded-3 mb-2 w-100" style="height: 110px; object-fit: cover;">
+                            <h3 class="h6 fw-bold mb-1">Roscas Glaseadas</h3>
                             <small class="text-muted d-block mb-2">Pedido 5 veces</small>
-                            <button class="btn btn-outline-dark btn-sm w-100 fw-bold mt-auto" onclick="alert('¡Añadido al carrito!')">Pedir de nuevo</button>
+                            <button type="button" class="btn btn-outline-dark btn-sm w-100 fw-bold mt-auto btn-reordenar-fav" data-nombre="Roscas Glaseadas" data-precio="9.50">Pedir de nuevo</button>
                         </div>
                     </div>
                     <div class="col text-center">
                         <div class="p-3 border rounded-3 bg-light h-100 d-flex flex-column justify-content-between">
-                            <img th:src="@{/imagenes/frape.jfif}" src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=300&q=80" alt="Frappé" class="rounded-3 mb-2 w-100" style="height: 110px; object-fit: cover;">
-                            <h6 class="fw-bold mb-1">Frappé Moka XL</h6>
+                            <img th:src="@{/imagenes/frape.jfif}" src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=300&q=80" alt="Frappé Moka XL" class="rounded-3 mb-2 w-100" style="height: 110px; object-fit: cover;">
+                            <h3 class="h6 fw-bold mb-1">Frappé Moka XL</h3>
                             <small class="text-muted d-block mb-2">Pedido 4 veces</small>
-                            <button class="btn btn-outline-dark btn-sm w-100 fw-bold mt-auto" onclick="alert('¡Añadido al carrito!')">Pedir de nuevo</button>
+                            <button type="button" class="btn btn-outline-dark btn-sm w-100 fw-bold mt-auto btn-reordenar-fav" data-nombre="Frappé Moka XL" data-precio="15.50">Pedir de nuevo</button>
                         </div>
                     </div>
                 </div>
             </section>
 
             <!-- FORMULARIO DE EDICIÓN DE CONFIGURACIÓN -->
-            <section class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white" id="secAjustes">
-                <h5 class="fw-bold mb-3 border-bottom pb-2 text-dark">⚙️ Datos Personales y Preferencias</h5>
-                <form onsubmit="alert('¡Datos guardados correctamente!'); return false;">
+            <section class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white text-dark" id="secAjustes" aria-labelledby="tituloAjustes">
+                <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+                    <h2 id="tituloAjustes" class="h5 fw-bold mb-0 text-dark">⚙️ Datos Personales y Preferencias</h2>
+                    <button type="button" class="btn btn-outline-secondary btn-sm fw-bold" id="btnToggleEdicionPerfil">✏️ Editar datos</button>
+                </div>
+
+                <form id="formPerfilUsuario" method="post" th:action="@{/usuario}">
+                    <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label fw-bold small">Nombre Completo</label>
-                            <input type="text" class="form-control" value="Omar Alberto Balvin Chacchi">
+                            <label for="perfilNombre" class="form-label fw-bold small">Nombre Completo</label>
+                            <input type="text" id="perfilNombre" name="nombreCompleto" class="form-control" value="Omar Alberto Balvin Chacchi" maxlength="100" readonly required>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label fw-bold small">Correo Electrónico</label>
-                            <input type="email" class="form-control" value="omar.balvin@utp.edu.pe" readonly>
+                            <label for="perfilEmail" class="form-label fw-bold small">Correo Electrónico</label>
+                            <input type="email" id="perfilEmail" name="email" class="form-control" value="omar.balvin@utp.edu.pe" readonly>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label fw-bold small">Teléfono Móvil</label>
-                            <input type="tel" class="form-control" value="+51 987 654 321">
+                            <label for="perfilTelefono" class="form-label fw-bold small">Teléfono Móvil</label>
+                            <input type="tel" id="perfilTelefono" name="telefono" class="form-control" value="+51 987 654 321" maxlength="20" readonly required>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label fw-bold small">Dirección Principal de Entrega</label>
-                            <input type="text" class="form-control" value="Av. Arequipa 1230, Cercado de Lima">
+                            <label for="perfilDireccion" class="form-label fw-bold small">Dirección Principal de Entrega</label>
+                            <input type="text" id="perfilDireccion" name="direccion" class="form-control" value="Av. Arequipa 1230, Cercado de Lima" maxlength="160" readonly required>
                         </div>
-                        <div class="col-12 text-end mt-4">
-                            <button type="submit" class="btn btn-dark fw-bold px-4">Guardar Cambios</button>
+                        <div class="col-12 d-flex justify-content-between align-items-center mt-4">
+                            <span id="estadoGuardadoPerfil" class="small fw-bold text-success d-none" role="status" aria-live="polite"></span>
+                            <button type="submit" class="btn techlab-btn-dark fw-bold px-4 ms-auto" id="btnGuardarPerfil" disabled>Guardar Cambios</button>
                         </div>
                     </div>
                 </form>
@@ -199,36 +222,31 @@
     </div>
 </main>
 
-<!-- ==========================================
-     BOTÓN CIRCULAR FLOTANTE Y VENTANA MODAL CENTRADA (ASESOR VIRTUAL)
-     ========================================== -->
+<!-- BOTÓN CIRCULAR FLOTANTE Y VENTANA MODAL CENTRADA (ASESOR VIRTUAL) -->
 <div class="advisor-floating-container">
-    <!-- Botón Circular Flotante con Logo de Barista -->
-    <button id="advisorTrigger" class="advisor-circle-btn shadow-lg" onclick="toggleAdvisor()" title="Asesor Barista AI">
-        <span>☕🤖</span>
+    <button type="button" id="advisorTrigger" class="advisor-circle-btn shadow-lg" aria-label="Abrir Asesor Barista AI" aria-expanded="false" aria-controls="advisorWindow">
+        <span aria-hidden="true">☕🤖</span>
         <span class="position-absolute top-0 start-100 translate-middle p-2 bg-danger border border-light rounded-circle" id="unreadBadge">
-            <span class="visually-hidden">Notificaciones</span>
+            <span class="visually-hidden">Notificaciones sin leer</span>
         </span>
     </button>
 </div>
 
-<!-- Fondo oscuro difuminado (Backdrop) para la ventana central -->
-<div id="advisorBackdrop" class="advisor-backdrop d-none" onclick="toggleAdvisor()"></div>
+<div id="advisorBackdrop" class="advisor-backdrop d-none"></div>
 
-<!-- Ventana Flotante Centralizada del Asesor Barista AI -->
-<div id="advisorWindow" class="advisor-centered-modal d-none shadow-lg">
+<div id="advisorWindow" class="advisor-centered-modal d-none shadow-lg" role="dialog" aria-modal="true" aria-labelledby="advisorTitle">
     <div class="advisor-header text-white p-3 d-flex justify-content-between align-items-center">
         <div class="d-flex align-items-center gap-2">
-            <div class="advisor-avatar rounded-circle d-flex align-items-center justify-content-center">🤖</div>
+            <div class="advisor-avatar rounded-circle d-flex align-items-center justify-content-center" aria-hidden="true">🤖</div>
             <div>
-                <h6 class="mb-0 fw-bold" style="color: #F9E8A2;">CoffeeBarista AI v2.5</h6>
+                <h2 id="advisorTitle" class="h6 mb-0 fw-bold" style="color: #F9E8A2;">CoffeeBarista AI v2.5</h2>
                 <small class="text-success font-monospace" style="font-size: 0.75rem;">● En línea | Asistencia Instantánea</small>
             </div>
         </div>
-        <button type="button" class="btn-close btn-close-white" onclick="toggleAdvisor()"></button>
+        <button type="button" class="btn-close btn-close-white" id="btnCerrarAdvisor" aria-label="Cerrar ventana del asistente"></button>
     </div>
 
-    <div class="advisor-body p-3" id="advisorChatHistory">
+    <div class="advisor-body p-3" id="advisorChatHistory" aria-live="polite">
         <div class="chat-msg bot-msg mb-3">
             <div class="msg-bubble p-3 rounded shadow-sm">
                 ¡Hola, Omar! ☕ Soy tu <strong>Asesor Barista Virtual</strong>. ¿En qué puedo ayudarte hoy desde tu panel de usuario?
@@ -239,99 +257,314 @@
     <div class="px-3 pb-2 bg-light border-top pt-2">
         <small class="text-muted fw-bold d-block mb-2">Consultas frecuentes:</small>
         <div class="d-flex flex-wrap gap-1">
-            <button class="btn btn-outline-dark btn-xs" onclick="preguntarRapido('puntos')">⭐ ¿Cuántos puntos me quedan?</button>
-            <button class="btn btn-outline-dark btn-xs" onclick="preguntarRapido('promo')">🎟️ ¿Qué ofertas hay hoy?</button>
-            <button class="btn btn-outline-dark btn-xs" onclick="preguntarRapido('recomendacion')">☕ Recomendación de bebida</button>
+            <button type="button" class="btn btn-outline-dark btn-xs btn-quick-ask" data-topic="puntos">⭐ ¿Cuántos puntos me quedan?</button>
+            <button type="button" class="btn btn-outline-dark btn-xs btn-quick-ask" data-topic="promo">🎟️ ¿Qué ofertas hay hoy?</button>
+            <button type="button" class="btn btn-outline-dark btn-xs btn-quick-ask" data-topic="recomendacion">☕ Recomendación de bebida</button>
         </div>
     </div>
 
     <div class="p-3 bg-white border-top">
-        <form id="advisorForm" onsubmit="enviarMensajeAsesor(event)" class="d-flex gap-2">
+        <form id="advisorForm" class="d-flex gap-2">
+            <label for="advisorInput" class="visually-hidden">Escribe tu consulta para el barista</label>
             <input type="text" id="advisorInput" class="form-control" placeholder="Escribe tu duda aquí..." autocomplete="off">
-            <button type="submit" class="btn btn-dark fw-bold px-4">Enviar</button>
+            <button type="submit" class="btn techlab-btn-dark fw-bold px-4">Enviar</button>
         </form>
     </div>
 </div>
 
-<script>
-    let advisorAbierto = false;
+<!-- CONTENEDOR DE NOTIFICACIONES TOAST -->
+<div class="toast-container position-fixed bottom-0 start-0 p-3" id="techlabToastContainer" aria-live="polite" aria-atomic="true"></div>
 
-    function toggleAdvisor() {
-        const ventana = document.getElementById('advisorWindow');
-        const backdrop = document.getElementById('advisorBackdrop');
-        const badge = document.getElementById('unreadBadge');
-        
-        advisorAbierto = !advisorAbierto;
-        
-        if (advisorAbierto) {
-            ventana.classList.remove('d-none');
-            backdrop.classList.remove('d-none');
-            badge.classList.add('d-none');
-        } else {
-            ventana.classList.add('d-none');
-            backdrop.classList.add('d-none');
-        }
-    }
-
-    function preguntarRapido(tipo) {
-        let texto = "";
-        if (tipo === 'puntos') texto = "¿Cuántos puntos Coffee Rewards me quedan?";
-        if (tipo === 'promo') texto = "¿Qué ofertas hay disponibles hoy?";
-        if (tipo === 'recomendacion') texto = "¿Qué bebida fría me recomiendas pedir?";
-
-        agregarMensajeChat(texto, 'user');
-        generarRespuestaBot(tipo);
-    }
-
-    function enviarMensajeAsesor(event) {
-        event.preventDefault();
-        const input = document.getElementById('advisorInput');
-        const text = input.value.trim();
-        if (!text) return;
-
-        agregarMensajeChat(text, 'user');
-        input.value = "";
-
-        setTimeout(() => {
-            const lower = text.toLowerCase();
-            if (lower.includes('punto') || lower.includes('reward') || lower.includes('nivel')) {
-                generarRespuestaBot('puntos');
-            } else if (lower.includes('promo') || lower.includes('descuento') || lower.includes('2x1') || lower.includes('oferta')) {
-                generarRespuestaBot('promo');
-            } else if (lower.includes('recomiend') || lower.includes('cafe') || lower.includes('bebida')) {
-                generarRespuestaBot('recomendacion');
-            } else {
-                agregarMensajeChat("Con gusto te asisto. Puedes consultar tus puntos, pedir cupones de descuento o revisar tu historial de compras.", 'bot');
-            }
-        }, 500);
-    }
-
-    function agregarMensajeChat(texto, emisor) {
-        const historial = document.getElementById('advisorChatHistory');
-        const msgDiv = document.createElement('div');
-        msgDiv.className = `chat-msg ${emisor === 'user' ? 'user-msg' : 'bot-msg'} mb-3`;
-        msgDiv.innerHTML = `<div class="msg-bubble p-3 rounded shadow-sm">${texto}</div>`;
-        historial.appendChild(msgDiv);
-        historial.scrollTop = historial.scrollHeight;
-    }
-
-    function generarRespuestaBot(tipo) {
-        let respuesta = "";
-        switch (tipo) {
-            case 'puntos':
-                respuesta = "⭐ Tienes <strong>850 Puntos VIP Gold</strong>. Te faltan 150 puntos para obtener un Cappuccino gratis.";
-                break;
-            case 'promo':
-                respuesta = "🎟️ Tienes activo el cupón <strong>UTP2026</strong> para un 20% extra y la oferta <strong>2x1 en Cappuccinos</strong>.";
-                break;
-            case 'recomendacion':
-                respuesta = "☕ Para hoy te sugiero probar nuestro especial <strong>Cold Brew Tonic Cítrico</strong> o el clásico <strong>Frappé Moka</strong>.";
-                break;
-        }
-        agregarMensajeChat(respuesta, 'bot');
-    }
-</script>
+<footer class="bg-dark text-light py-4 mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small">
+        <span><strong>COFFEE TECHLAB</strong> — Panel VIP y Gestión de Usuario</span>
+        <span class="text-secondary">Marcos de Desarrollo Web · UTP 2026</span>
+    </div>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(() => {
+    'use strict';
+
+    const STORAGE_KEYS = {
+        CART_COUNT: 'techlab_cart_count',
+        PROFILE_DATA: 'techlab_profile_data'
+    };
+
+    function normalizeText(value) {
+        return String(value ?? '')
+            .normalize('NFD')
+            .replace(/\p{M}/gu, '')
+            .toLowerCase()
+            .trim();
+    }
+
+    function formatCurrency(amount) {
+        return `S/ ${Number(amount || 0).toFixed(2)}`;
+    }
+
+    function showToast(message, variant = 'dark') {
+        const container = document.getElementById('techlabToastContainer');
+        if (!container) return;
+
+        const toastEl = document.createElement('div');
+        toastEl.className = `toast align-items-center text-bg-${variant} border-0 shadow mb-2`;
+        toastEl.setAttribute('role', 'status');
+        toastEl.setAttribute('aria-live', 'polite');
+        toastEl.setAttribute('aria-atomic', 'true');
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'd-flex';
+
+        const body = document.createElement('div');
+        body.className = 'toast-body fw-semibold';
+        body.textContent = message;
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'btn-close btn-close-white me-2 m-auto';
+        closeBtn.setAttribute('data-bs-dismiss', 'toast');
+        closeBtn.setAttribute('aria-label', 'Cerrar notificación');
+
+        wrapper.appendChild(body);
+        wrapper.appendChild(closeBtn);
+        toastEl.appendChild(wrapper);
+        container.appendChild(toastEl);
+
+        if (window.bootstrap && window.bootstrap.Toast) {
+            const toast = new window.bootstrap.Toast(toastEl, { delay: 3200 });
+            toast.show();
+            toastEl.addEventListener('hidden.bs.toast', () => toastEl.remove());
+        } else {
+            setTimeout(() => toastEl.remove(), 3200);
+        }
+    }
+
+    function getCartCount() {
+        const badge = document.getElementById('contador-carrito');
+        const saved = Number(localStorage.getItem(STORAGE_KEYS.CART_COUNT));
+        if (!Number.isNaN(saved) && saved > 0) return saved;
+        return badge ? Number(badge.textContent.trim()) || 0 : 0;
+    }
+
+    function setCartCount(count) {
+        localStorage.setItem(STORAGE_KEYS.CART_COUNT, String(count));
+        const badge = document.getElementById('contador-carrito');
+        if (badge) {
+            badge.textContent = String(count);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        setCartCount(getCartCount());
+
+        // 1. Filtro de historial de pedidos
+        const filtroEstado = document.getElementById('filtroEstadoPedido');
+        const tablaPedidos = document.getElementById('tablaHistorialPedidos');
+        const badgePedidos = document.getElementById('badgeTotalPedidos');
+
+        if (filtroEstado && tablaPedidos) {
+            filtroEstado.addEventListener('change', () => {
+                const estado = filtroEstado.value;
+                const filas = tablaPedidos.querySelectorAll('tbody tr');
+                let visibles = 0;
+
+                filas.forEach((fila) => {
+                    const coincide = estado === 'TODOS' || fila.getAttribute('data-estado') === estado;
+                    fila.classList.toggle('d-none', !coincide);
+                    if (coincide) visibles++;
+                });
+
+                if (badgePedidos) {
+                    badgePedidos.textContent = `${visibles} Pedido(s)`;
+                }
+            });
+        }
+
+        // 2. Pedir de nuevo desde favoritos
+        document.querySelectorAll('.btn-reordenar-fav').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const nombre = btn.getAttribute('data-nombre') || 'Favorito';
+                const precio = Number(btn.getAttribute('data-precio')) || 0;
+                setCartCount(getCartCount() + 1);
+                showToast(`☕ "${nombre}" (${formatCurrency(precio)}) agregado nuevamente al carrito.`, 'success');
+            });
+        });
+
+        // 3. Edición y guardado de datos personales
+        const btnToggleEdit = document.getElementById('btnToggleEdicionPerfil');
+        const formPerfil = document.getElementById('formPerfilUsuario');
+        const btnGuardarPerfil = document.getElementById('btnGuardarPerfil');
+        const estadoGuardado = document.getElementById('estadoGuardadoPerfil');
+
+        if (formPerfil && btnToggleEdit && btnGuardarPerfil) {
+            const editableIds = ['perfilNombre', 'perfilTelefono', 'perfilDireccion'];
+
+            try {
+                const savedProfile = JSON.parse(localStorage.getItem(STORAGE_KEYS.PROFILE_DATA) || 'null');
+                if (savedProfile) {
+                    if (savedProfile.nombre) {
+                        document.getElementById('perfilNombre').value = savedProfile.nombre;
+                        const titulo = document.getElementById('perfilNombreTitulo');
+                        if (titulo) titulo.textContent = savedProfile.nombre;
+                    }
+                    if (savedProfile.telefono) document.getElementById('perfilTelefono').value = savedProfile.telefono;
+                    if (savedProfile.direccion) document.getElementById('perfilDireccion').value = savedProfile.direccion;
+                }
+            } catch (_) {
+                // Ignorar si localStorage no tiene JSON válido
+            }
+
+            btnToggleEdit.addEventListener('click', () => {
+                const isEditing = !btnGuardarPerfil.disabled;
+                const nextState = !isEditing;
+
+                editableIds.forEach((id) => {
+                    const input = document.getElementById(id);
+                    if (input) input.readOnly = !nextState;
+                });
+
+                btnGuardarPerfil.disabled = !nextState;
+                btnToggleEdit.textContent = nextState ? '✖ Cancelar edición' : '✏️ Editar datos';
+                if (nextState) {
+                    document.getElementById('perfilNombre')?.focus();
+                }
+            });
+
+            formPerfil.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const nombre = document.getElementById('perfilNombre').value.trim();
+                const telefono = document.getElementById('perfilTelefono').value.trim();
+                const direccion = document.getElementById('perfilDireccion').value.trim();
+
+                if (!nombre || !telefono || !direccion) {
+                    showToast('⚠️ Completa todos los campos editables antes de guardar.', 'warning');
+                    return;
+                }
+
+                localStorage.setItem(STORAGE_KEYS.PROFILE_DATA, JSON.stringify({ nombre, telefono, direccion }));
+
+                const titulo = document.getElementById('perfilNombreTitulo');
+                if (titulo) titulo.textContent = nombre;
+
+                editableIds.forEach((id) => {
+                    const input = document.getElementById(id);
+                    if (input) input.readOnly = true;
+                });
+
+                btnGuardarPerfil.disabled = true;
+                btnToggleEdit.textContent = '✏️ Editar datos';
+
+                if (estadoGuardado) {
+                    estadoGuardado.textContent = '✅ Cambios guardados correctamente.';
+                    estadoGuardado.classList.remove('d-none');
+                }
+                showToast('✅ Perfil actualizado correctamente.', 'success');
+            });
+        }
+
+        // 4. Asesor Barista Virtual AI
+        const triggerBtn = document.getElementById('advisorTrigger');
+        const closeBtn = document.getElementById('btnCerrarAdvisor');
+        const advisorWindow = document.getElementById('advisorWindow');
+        const backdrop = document.getElementById('advisorBackdrop');
+        const unreadBadge = document.getElementById('unreadBadge');
+        const chatHistory = document.getElementById('advisorChatHistory');
+        const advisorForm = document.getElementById('advisorForm');
+        const advisorInput = document.getElementById('advisorInput');
+
+        if (!triggerBtn || !advisorWindow || !backdrop) return;
+
+        let isOpen = false;
+
+        function setAdvisorOpen(open) {
+            isOpen = open;
+            advisorWindow.classList.toggle('d-none', !open);
+            backdrop.classList.toggle('d-none', !open);
+            triggerBtn.setAttribute('aria-expanded', String(open));
+
+            if (open) {
+                unreadBadge?.classList.add('d-none');
+                advisorInput?.focus();
+            } else {
+                triggerBtn.focus();
+            }
+        }
+
+        function appendChatMessage(htmlText, sender) {
+            if (!chatHistory) return;
+            const wrapper = document.createElement('div');
+            wrapper.className = `chat-msg ${sender === 'user' ? 'user-msg' : 'bot-msg'} mb-3`;
+
+            const bubble = document.createElement('div');
+            bubble.className = 'msg-bubble p-3 rounded shadow-sm';
+            if (sender === 'user') {
+                bubble.textContent = htmlText;
+            } else {
+                bubble.innerHTML = htmlText;
+            }
+
+            wrapper.appendChild(bubble);
+            chatHistory.appendChild(wrapper);
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+        }
+
+        function replyByTopic(topic) {
+            const replies = {
+                puntos: '⭐ Tienes <strong>850 Puntos VIP Gold</strong>. Te faltan solo 150 puntos para canjear un Cappuccino gratis.',
+                promo: '🎟️ Hoy tienes activos los cupones <strong>UTP2026</strong> (20% DCTO) y <strong>COFFEEVIP</strong> (15% DCTO), además del <strong>2x1 en Cappuccinos</strong>.',
+                recomendacion: '☕ Para hoy te sugiero nuestro especial <strong>Cold Brew Tonic Cítrico</strong> o el clásico <strong>Frappé Moka Choco-Crunch</strong>.'
+            };
+            appendChatMessage(
+                replies[topic] || 'Con gusto te ayudo. Puedes consultar tus puntos VIP, cupones activos o recomendaciones de bebidas.',
+                'bot'
+            );
+        }
+
+        triggerBtn.addEventListener('click', () => setAdvisorOpen(!isOpen));
+        closeBtn?.addEventListener('click', () => setAdvisorOpen(false));
+        backdrop.addEventListener('click', () => setAdvisorOpen(false));
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && isOpen) {
+                setAdvisorOpen(false);
+            }
+        });
+
+        document.querySelectorAll('.btn-quick-ask').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const topic = btn.getAttribute('data-topic') || '';
+                appendChatMessage(btn.textContent.trim(), 'user');
+                replyByTopic(topic);
+            });
+        });
+
+        if (advisorForm && advisorInput) {
+            advisorForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const text = advisorInput.value.trim();
+                if (!text) return;
+
+                appendChatMessage(text, 'user');
+                advisorInput.value = '';
+
+                const normalized = normalizeText(text);
+                setTimeout(() => {
+                    if (normalized.includes('punto') || normalized.includes('reward') || normalized.includes('nivel')) {
+                        replyByTopic('puntos');
+                    } else if (normalized.includes('promo') || normalized.includes('descuento') || normalized.includes('cupon') || normalized.includes('oferta')) {
+                        replyByTopic('promo');
+                    } else if (normalized.includes('recomiend') || normalized.includes('cafe') || normalized.includes('bebida')) {
+                        replyByTopic('recomendacion');
+                    } else {
+                        replyByTopic('default');
+                    }
+                }, 350);
+            });
+        }
+    });
+})();
+</script>
 </body>
 </html>

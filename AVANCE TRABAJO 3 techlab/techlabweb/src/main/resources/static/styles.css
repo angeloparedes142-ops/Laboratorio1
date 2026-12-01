@@ -1555,3 +1555,98 @@ h2, h3 {
     border-radius: 15px;
     font-weight: 700;
 }
+/* ==========================================================================
+   BLOQUE FINAL: ACCESIBILIDAD, CONSISTENCIA VISUAL Y MEJORAS TECHLAB 2026
+   ========================================================================== */
+
+/* Foco visible accesible para navegación con teclado (Tab) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #0b5ed7 !important;
+    outline-offset: 2px;
+}
+
+/* Botón oscuro consistente con contraste alto (evita sobrescritura amarilla previa) */
+.techlab-btn-dark {
+    background-color: #212529 !important;
+    color: #ffffff !important;
+    border: 1px solid #212529 !important;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.techlab-btn-dark:hover,
+.techlab-btn-dark:focus-visible {
+    background-color: #3b2416 !important;
+    border-color: #3b2416 !important;
+    color: #F9E8A2 !important;
+}
+
+.techlab-btn-dark:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Cabecera uniforme para tarjetas de promociones basadas en íconos */
+.promo-icon-banner {
+    height: 230px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.75rem;
+    letter-spacing: 0.25rem;
+    user-select: none;
+}
+
+.promo-icon-banner--dark {
+    background: linear-gradient(135deg, #21130c 0%, #3b2416 100%);
+}
+
+.promo-icon-banner--primary {
+    background: linear-gradient(135deg, #1d3557 0%, #457b9d 100%);
+}
+
+.promo-icon-banner--success {
+    background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+}
+
+.promo-icon-banner--warning {
+    background: linear-gradient(135deg, #7f4f24 0%, #b08968 100%);
+}
+
+.promo-icon-banner--danger {
+    background: linear-gradient(135deg, #6a040f 0%, #9d0208 100%);
+}
+
+/* Campos de perfil en modo solo lectura con apariencia limpia */
+#formPerfilUsuario .form-control[readonly] {
+    background-color: #f8f9fa;
+    border-color: #dee2e6;
+    color: #495057;
+}
+
+/* Contenedor de notificaciones Toast */
+#techlabToastContainer {
+    z-index: 100005;
+}
+
+/* Ajustes responsivos en pantallas estrechas (360px - 576px) */
+@media (max-width: 576px) {
+    .promo-img,
+    .promo-icon-banner {
+        height: 185px;
+    }
+
+    .advisor-floating-container {
+        bottom: 18px !important;
+        right: 18px !important;
+    }
+
+    .advisor-circle-btn {
+        width: 56px;
+        height: 56px;
+        font-size: 1.4rem;
+    }
+}
