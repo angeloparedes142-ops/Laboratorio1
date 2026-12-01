@@ -13,9 +13,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 @Controller
 public class ReservaFormController {
     private final ReservaService reservaService;
+
     public ReservaFormController(ReservaService reservaService) {
         this.reservaService = reservaService;
     }
+
     @PostMapping("/reservaciones")
     public String guardarReserva(@Valid @ModelAttribute("reserva") Reserva reserva,
                                   BindingResult resultado,
@@ -30,9 +32,10 @@ public class ReservaFormController {
         model.addAttribute("confirmada", reserva);
         return "reservaciones";
     }
-    @PostMapping("/reservaciones/eliminar/{index}")
-    public String eliminarReserva(@PathVariable int index) {
-        reservaService.eliminar(index);
+
+    @PostMapping("/reservaciones/eliminar/{id}")
+    public String eliminarReserva(@PathVariable Long id) {
+        reservaService.eliminar(id);
         return "redirect:/reservaciones";
     }
 }
