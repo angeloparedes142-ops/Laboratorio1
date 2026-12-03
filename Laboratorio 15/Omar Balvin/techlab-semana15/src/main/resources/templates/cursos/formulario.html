@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Curso</title>
+</head>
+<body>
+    <h1 th:text="${cursoId != null} ? 'Editar Curso' : 'Nuevo Curso'"></h1>
+    <form th:action="${cursoId != null} ? @{/cursos/{id}(id=${cursoId})} : @{/cursos}"
+          th:object="${cursoForm}" method="post">
+        <div>
+            <label>Código:</label>
+            <input type="text" th:field="*{code}" required>
+        </div>
+        <div>
+            <label>Título:</label>
+            <input type="text" th:field="*{title}" required>
+        </div>
+        <div>
+            <label>Categoría:</label>
+            <input type="text" th:field="*{category}" required>
+        </div>
+        <div>
+            <label>Créditos:</label>
+            <input type="number" th:field="*{credits}" min="1" max="10" required>
+        </div>
+        <button type="submit">Guardar</button>
+        <a th:href="@{/cursos}">Cancelar</a>
+    </form>
+</body>
+</html>

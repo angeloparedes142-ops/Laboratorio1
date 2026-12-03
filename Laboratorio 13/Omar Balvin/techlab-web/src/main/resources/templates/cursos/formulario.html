@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${modoEdicion} ? 'Editar curso' : 'Nuevo curso')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/layout :: cabecera}"></header>
+<main id="contenido" class="container py-5">
+    <section class="mx-auto" style="max-width: 34rem;">
+        <h1 class="h2 fw-bold mb-4" th:text="${modoEdicion} ? 'Editar curso' : 'Nuevo curso'">Nuevo curso</h1>
+        <form method="post"
+              th:action="${modoEdicion} ? @{/cursos/{id}(id=${cursoId})} : @{/cursos}"
+              th:object="${cursoInput}">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <div class="mb-3">
+                <label class="form-label" for="titulo">Título</label>
+                <input class="form-control" id="titulo" type="text" th:field="*{titulo}" required>
+                <div class="text-danger small" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="horas">Horas</label>
+                <input class="form-control" id="horas" type="number" th:field="*{horas}" required>
+                <div class="text-danger small" th:if="${#fields.hasErrors('horas')}" th:errors="*{horas}"></div>
+            </div>
+            <div class="mb-4">
+                <label class="form-label" for="categoriaId">Categoría</label>
+                <select class="form-select" id="categoriaId" th:field="*{categoriaId}" required>
+                    <option value="">Seleccione una categoría</option>
+                    <option th:each="cat : ${categorias}" th:value="${cat.id}" th:text="${cat.nombre}">Back-end</option>
+                </select>
+                <div class="text-danger small" th:if="${#fields.hasErrors('categoriaId')}" th:errors="*{categoriaId}"></div>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-primary" type="submit">Guardar</button>
+                <a class="btn btn-outline-secondary" th:href="@{/cursos}">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

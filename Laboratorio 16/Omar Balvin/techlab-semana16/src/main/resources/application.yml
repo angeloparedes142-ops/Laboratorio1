@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: techlab
+  datasource:
+    url: ${TECHLAB_DB_URL:jdbc:mysql://127.0.0.1:3306/techlab?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true}
+    username: ${TECHLAB_DB_USER:techlab}
+    password: ${TECHLAB_DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: false
+
+techlab:
+  jwt:
+    secret-b64: ${TECHLAB_JWT_SECRET_B64}
+    issuer: techlab-api
+    expiration-seconds: 3600

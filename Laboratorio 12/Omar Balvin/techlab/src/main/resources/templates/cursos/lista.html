@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::main}, ~{::title})}">
+<head>
+    <title>Catálogo de Cursos - TechLab</title>
+</head>
+<body>
+    <main th:fragment="main">
+        <div class="header-action">
+            <h1>Catálogo de Cursos</h1>
+            <a th:href="@{/cursos/nuevo}" class="btn btn-primary">Crear Curso</a>
+        </div>
+
+        <table class="table" th:if="${not #lists.isEmpty(cursos)}">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Horas</th>
+                    <th>Categoría</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="curso : ${cursos}">
+                    <td th:text="${curso.id}">1</td>
+                    <td>
+                        <a th:href="@{/cursos/{id}(id=${curso.id})}" th:text="${curso.titulo}">Título</a>
+                    </td>
+                    <td th:text="${curso.horas}">40</td>
+                    <td>
+                        <span class="badge" th:text="${curso.categoriaNombre}">Categoría</span>
+                    </td>
+                    <td class="actions">
+                        <a th:href="@{/cursos/{id}/editar(id=${curso.id})}" class="btn btn-secondary">Editar</a>
+                        <form th:action="@{/cursos/{id}/eliminar(id=${curso.id})}" method="post" style="display:inline;" onsubmit="return confirm('¿Está seguro de eliminar este curso?');">
+                            <button type="submit" class="btn btn-danger">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div th:if="${#lists.isEmpty(cursos)}" class="empty-state">
+            <p>No se encontraron cursos registrados en la base de datos.</p>
+        </div>
+    </main>
+</body>
+</html>

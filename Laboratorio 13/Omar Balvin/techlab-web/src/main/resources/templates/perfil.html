@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mi sesión')}">
+    <meta charset="UTF-8">
+    <title>Mi sesión</title>
+</head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/layout :: cabecera}"></header>
+<main id="contenido" class="container py-5">
+    <section class="mx-auto" style="max-width: 36rem;" aria-labelledby="perfil-title">
+        <p class="text-primary fw-semibold mb-2">Reto de aplicación</p>
+        <h1 id="perfil-title" class="display-6 fw-bold">Mi sesión</h1>
+        <div class="card mt-4 shadow-sm">
+            <div class="card-body">
+                <p class="mb-2">
+                    Usuario autenticado: <strong th:text="${security.username}">docente</strong>
+                </p>
+                <p class="text-body-secondary small mb-0">
+                    Esta identidad proviene del <code>SecurityContext</code> gestionado por Spring Security
+                    durante su sesión web activa.
+                </p>
+            </div>
+        </div>
+        <a class="btn btn-outline-primary mt-4" th:href="@{/cursos}">
+            Volver al catálogo
+        </a>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

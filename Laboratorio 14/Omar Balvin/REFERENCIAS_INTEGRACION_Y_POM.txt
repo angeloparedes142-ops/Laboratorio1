@@ -1,0 +1,38 @@
+====================================================================
+INSTRUCCIONES DE INTEGRACIÓN (SEMANA 14 - TECHLAB)
+====================================================================
+
+1. DEPENDENCIAS EN pom.xml (agregar si faltan, sin fijar versión):
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-security</artifactId>
+</dependency>
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-webmvc-test</artifactId>
+    <scope>test</scope>
+</dependency>
+<dependency>
+    <groupId>org.springframework.security</groupId>
+    <artifactId>spring-security-test</artifactId>
+    <scope>test</scope>
+</dependency>
+
+2. LIMPIEZA EN application.properties:
+- Eliminar app.security.demo-username y app.security.demo-password.
+
+3. PLANTILLAS THYMELEAF (lista.html y detalle.html):
+Agregar th:if="${security.admin}" a los controles de administración:
+
+<a th:if="${security.admin}" th:href="@{/cursos/nuevo}">Nuevo curso</a>
+
+<a th:if="${security.admin}" th:href="@{/cursos/{id}/editar(id=${curso.id})}">Editar</a>
+
+<form th:if="${security.admin}" method="post" th:action="@{/cursos/{id}/eliminar(id=${curso.id})}">
+    <button type="submit">Eliminar</button>
+</form>
+
+4. BASE DE DATOS DE PRUEBAS (MySQL):
+CREATE DATABASE IF NOT EXISTS techlab_test
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+GRANT ALL PRIVILEGES ON techlab_test.* TO 'techlab'@'%';

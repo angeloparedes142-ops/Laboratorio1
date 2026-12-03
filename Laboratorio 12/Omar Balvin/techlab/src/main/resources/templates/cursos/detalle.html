@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::main}, ~{::title})}">
+<head>
+    <title>Detalle del Curso - TechLab</title>
+</head>
+<body>
+    <main th:fragment="main">
+        <div class="detail-card">
+            <h1 th:text="${curso.titulo}">Nombre del Curso</h1>
+            <div class="detail-info">
+                <p><strong>ID:</strong> <span th:text="${curso.id}">1</span></p>
+                <p><strong>Horas Académicas:</strong> <span th:text="${curso.horas}">40</span> hrs</p>
+                <p><strong>Categoría:</strong> <span class="badge" th:text="${curso.categoriaNombre}">Categoría</span></p>
+            </div>
+            <div class="form-actions">
+                <a th:href="@{/cursos/{id}/editar(id=${curso.id})}" class="btn btn-primary">Editar</a>
+                <a th:href="@{/cursos}" class="btn btn-secondary">Volver al Catálogo</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

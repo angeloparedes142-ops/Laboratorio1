@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="layout(content, title)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:replace="${title}">TechLab Web</title>
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="/cursos" class="logo">TechLab APF3</a>
+            <nav>
+                <a href="/cursos">Catálogo de Cursos</a>
+                <a href="/cursos/nuevo" class="btn btn-primary">+ Nuevo Curso</a>
+                <a href="/cursos/resumen">Resumen</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div th:if="${mensajeExito}" class="alert alert-success" role="alert">
+            <span th:text="${mensajeExito}"></span>
+        </div>
+
+        <div th:replace="${content}"></div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 TechLab UTP - Marcos de Desarrollo Web. Semana 12 APF3.</p>
+        </div>
+    </footer>
+    <script th:src="@{/js/site.js}"></script>
+</body>
+</html>

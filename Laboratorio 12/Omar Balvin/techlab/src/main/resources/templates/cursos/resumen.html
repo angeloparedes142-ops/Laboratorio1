@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::main}, ~{::title})}">
+<head>
+    <title>Resumen de Cursos por Categoría - TechLab</title>
+</head>
+<body>
+    <main th:fragment="main">
+        <h1>Resumen de Cursos por Categoría</h1>
+        <p><strong>Total global de cursos:</strong> <span th:text="${totalCursos}">0</span></p>
+
+        <table class="table" th:if="${not #lists.isEmpty(resumenCategorias)}">
+            <thead>
+                <tr>
+                    <th>Categoría</th>
+                    <th>Cantidad de Cursos</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="row : ${resumenCategorias}">
+                    <td th:text="${row.categoriaNombre}">Backend</td>
+                    <td th:text="${row.cantidadCursos}">5</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div th:if="${#lists.isEmpty(resumenCategorias)}" class="empty-state">
+            <p>No existen datos agregados para mostrar.</p>
+        </div>
+
+        <div class="form-actions" style="margin-top: 20px;">
+            <a th:href="@{/cursos}" class="btn btn-secondary">Volver al Catálogo</a>
+        </div>
+    </main>
+</body>
+</html>

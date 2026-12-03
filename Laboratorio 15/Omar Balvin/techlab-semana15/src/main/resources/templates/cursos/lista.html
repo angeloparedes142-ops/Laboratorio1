@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>TechLab - Cursos</title>
+</head>
+<body>
+    <h1>Catálogo de Cursos TechLab</h1>
+    <div sec:authorize="isAuthenticated()">
+        <span>Usuario: <strong sec:authentication="name"></strong></span>
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit">Cerrar sesión</button>
+        </form>
+    </div>
+    <div sec:authorize="isAnonymous()">
+        <a th:href="@{/login}">Iniciar sesión</a>
+    </div>
+    <p sec:authorize="hasRole('ADMIN')">
+        <a th:href="@{/cursos/nuevo}">+ Nuevo curso</a>
+    </p>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Título</th>
+                <th>Categoría</th>
+                <th>Créditos</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="c : ${cursos}">
+                <td th:text="${c.code}"></td>
+                <td th:text="${c.title}"></td>
+                <td th:text="${c.category}"></td>
+                <td th:text="${c.credits}"></td>
+                <td>
+                    <a th:href="@{/cursos/{id}(id=${c.id})}">Ver</a>
+                    <span sec:authorize="hasRole('ADMIN')">
+                        | <a th:href="@{/cursos/{id}/editar(id=${c.id})}">Editar</a>
+                        <form th:action="@{/cursos/{id}/eliminar(id=${c.id})}" method="post" style="display:inline;">
+                            <button type="submit">Eliminar</button>
+                        </form>
+                    </span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::main}, ~{::title})}">
+<head>
+    <title th:text="${esEdicion} ? 'Editar Curso' : 'Nuevo Curso'">Formulario de Curso</title>
+</head>
+<body>
+    <main th:fragment="main">
+        <h1 th:text="${esEdicion} ? 'Editar Curso' : 'Registrar Nuevo Curso'">Formulario</h1>
+
+        <div th:if="${#fields.hasErrors('${courseInputDto.*}')}" class="alert alert-danger">
+            <p><strong>Por favor corrija los siguientes errores:</strong></p>
+            <ul>
+                <li th:each="err : ${#fields.errors('${courseInputDto.*}')}" th:text="${err}">Error</li>
+            </ul>
+        </div>
+
+        <form th:action="${esEdicion} ? @{/cursos/{id}(id=${cursoId})} : @{/cursos}"
+              th:object="${courseInputDto}" method="post" class="form-card">
+
+            <div class="form-group">
+                <label for="titulo">Título del Curso:</label>
+                <input type="text" id="titulo" th:field="*{titulo}" class="form-control" th:errorclass="is-invalid" required />
+                <span th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}" class="error-message"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="horas">Horas Académicas:</label>
+                <input type="number" id="horas" th:field="*{horas}" class="form-control" th:errorclass="is-invalid" min="1" max="500" required />
+                <span th:if="${#fields.hasErrors('horas')}" th:errors="*{horas}" class="error-message"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="categoriaId">Categoría:</label>
+                <select id="categoriaId" th:field="*{categoriaId}" class="form-control" th:errorclass="is-invalid" required>
+                    <option value="">-- Seleccione una categoría --</option>
+                    <option th:each="cat : ${categorias}"
+                            th:value="${cat.id}"
+                            th:text="${cat.nombre}"></option>
+                </select>
+                <span th:if="${#fields.hasErrors('categoriaId')}" th:errors="*{categoriaId}" class="error-message"></span>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary" th:text="${esEdicion} ? 'Guardar Cambios' : 'Crear Curso'"></button>
+                <a th:href="@{/cursos}" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

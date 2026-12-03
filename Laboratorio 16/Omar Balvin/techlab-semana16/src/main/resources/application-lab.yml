@@ -1,0 +1,11 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+
+techlab:
+  seed:
+    enabled: true
+    admin-username: ${TECHLAB_ADMIN_USER:admin}
+    admin-password: ${TECHLAB_ADMIN_PASSWORD}
+    student-username: ${TECHLAB_STUDENT_USER:student}
+    student-password: ${TECHLAB_STUDENT_PASSWORD}

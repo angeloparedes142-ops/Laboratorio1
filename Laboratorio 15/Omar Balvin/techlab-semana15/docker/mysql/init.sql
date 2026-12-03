@@ -1,0 +1,5 @@
+CREATE DATABASE IF NOT EXISTS techlab CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS techlab_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+GRANT ALL PRIVILEGES ON techlab.* TO 'techlab'@'%';
+GRANT ALL PRIVILEGES ON techlab_test.* TO 'techlab'@'%';
+FLUSH PRIVILEGES;

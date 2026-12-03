@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Detalle del curso')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/layout :: cabecera}"></header>
+<main id="contenido" class="container py-5">
+    <div class="card mx-auto" style="max-width: 34rem;">
+        <div class="card-body">
+            <span class="badge bg-primary mb-2" th:text="${curso.categoriaNombre}">Back-end</span>
+            <h1 class="h3 fw-bold" th:text="${curso.titulo}">Spring Boot</h1>
+            <p class="text-body-secondary">Duración: <strong th:text="${curso.horas} + ' horas'">32 horas</strong></p>
+            <div class="d-flex gap-2 mt-4">
+                <a class="btn btn-outline-secondary" th:href="@{/cursos}">Volver</a>
+                <a class="btn btn-primary" th:href="@{/cursos/{id}/editar(id=${curso.id})}">Editar</a>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

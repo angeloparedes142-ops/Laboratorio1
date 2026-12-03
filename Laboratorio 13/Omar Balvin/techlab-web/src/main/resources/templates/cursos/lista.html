@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Catálogo de cursos')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/layout :: cabecera}"></header>
+<main id="contenido" class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h2 fw-bold mb-1">Catálogo de cursos</h1>
+            <p class="text-body-secondary mb-0">Acceso público de lectura</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a class="btn btn-outline-secondary" th:href="@{/cursos/resumen}">Resumen</a>
+            <a class="btn btn-primary" th:href="@{/cursos/nuevo}">Nuevo curso</a>
+        </div>
+    </div>
+
+    <form class="row g-2 mb-4" method="get" th:action="@{/cursos}">
+        <div class="col-auto flex-grow-1">
+            <input class="form-control" type="search" name="q" th:value="${q}" placeholder="Buscar curso por título...">
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-outline-primary" type="submit">Buscar</button>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Categoría</th>
+                <th>Horas</th>
+                <th class="text-end">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(cursos)}">
+                <td colspan="5" class="text-center text-body-secondary py-4">No hay cursos registrados.</td>
+            </tr>
+            <tr th:each="curso : ${cursos}">
+                <td th:text="${curso.id}">1</td>
+                <td>
+                    <a class="text-decoration-none fw-semibold" th:href="@{/cursos/{id}(id=${curso.id})}" th:text="${curso.titulo}">Spring Boot</a>
+                </td>
+                <td th:text="${curso.categoriaNombre}">Back-end</td>
+                <td th:text="${curso.horas} + ' h'">32 h</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-secondary" th:href="@{/cursos/{id}/editar(id=${curso.id})}">Editar</a>
+                    <form th:if="${security.authenticated}" class="d-inline" method="post" th:action="@{/cursos/{id}/eliminar(id=${curso.id})}">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>
